@@ -196,8 +196,27 @@ mark{background:var(--gold-dim);color:var(--gold2);border-radius:3px;padding:0 2
   background:color-mix(in srgb,var(--c-tag) 7%,transparent);white-space:nowrap}
 .empty{display:none;padding:40px;text-align:center;color:var(--faint);font-size:13px}
 
-.foot{display:none}  /* 页脚已清空：连同分隔线一并去掉 */
-.foot b{color:var(--muted);font-weight:700}
+/* ── 页脚 ── */
+.foot{margin-top:58px;padding-top:26px;position:relative;border-top:1px solid var(--line)}
+.foot::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,var(--gold),color-mix(in srgb,var(--line2) 80%,transparent) 46%,var(--line));opacity:.6}
+.foot-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.foot-mark{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:flex;
+  align-items:center;justify-content:center;font-size:13px;font-weight:700;line-height:1;
+  color:var(--gold2);background:var(--gold-dim);
+  border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+.foot-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.foot-title b{font-size:15px;font-weight:700;letter-spacing:-.1px;color:var(--txt)}
+.foot-ver{font:700 10.5px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.06em;color:var(--gold);padding:3px 6px;border-radius:5px;
+  background:var(--gold-dim);border:1px solid color-mix(in srgb,var(--gold) 32%,transparent)}
+.foot-slogan{margin:0;font-size:12.8px;color:var(--muted);letter-spacing:.02em}
+.foot-meta{margin-top:15px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  font:11.8px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
+  color:var(--faint);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.foot-meta .dot{flex:0 0 auto;width:3px;height:3px;border-radius:50%;background:var(--line2)}
+.foot-meta .sp{flex:1 1 20px;min-width:12px}
 /* ══════ 三端适配：桌面（>1024）/ 平板（641-1024）/ 手机（≤640） ══════ */
 
 /* 平板 */
@@ -287,6 +306,11 @@ mark{background:var(--gold-dim);color:var(--gold2);border-radius:3px;padding:0 2
   td.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
   .tag{font-size:10.5px;margin:0;padding:1px 6px}
 
+  .foot{margin-top:40px;padding-top:22px}
+  .foot-top{flex-direction:column;align-items:flex-start;gap:10px}
+  .foot-slogan{font-size:12.4px}
+  .foot-meta{font-size:11px;gap:7px;margin-top:12px}
+  .foot-meta .sp{flex-basis:100%;min-width:0;height:0}
   #tt{top:12px;right:12px;width:40px;height:40px;font-size:16px}
   #top{right:12px;bottom:calc(16px + env(safe-area-inset-bottom));width:40px;height:40px}
 }
@@ -923,9 +947,23 @@ mark{background:var(--gold-dim);color:var(--gold2);border-radius:3px;padding:0 2
 </section>
 <div class="empty" id="empty">没有匹配的条目，换个关键词试试。</div>
 
-<div class="foot">
- 
-</div>
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <span class="foot-mark" aria-hidden="true">索</span>
+      <div class="foot-title"><b>终身认知进阶索引手册</b><span class="foot-ver">2.0</span></div>
+    </div>
+    <p class="foot-slogan">按能力检索，不按书目通读</p>
+  </div>
+  <div class="foot-meta">
+    <span>34 部教材</span><span class="dot"></span>
+    <span>355 节提要</span><span class="dot"></span>
+    <span>六大能力域</span>
+    <span class="sp"></span>
+    <span>更新于 2026-12-07</span><span class="dot"></span>
+    <span>个人学习检索</span>
+  </div>
+</footer>
 </div>
 <script>
 (function(){
