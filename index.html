@@ -197,26 +197,25 @@ mark{background:var(--gold-dim);color:var(--gold2);border-radius:3px;padding:0 2
 .empty{display:none;padding:40px;text-align:center;color:var(--faint);font-size:13px}
 
 /* ── 页脚 ── */
-.foot{margin-top:58px;padding-top:26px;position:relative;border-top:1px solid var(--line)}
-.foot::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,var(--gold),color-mix(in srgb,var(--line2) 80%,transparent) 46%,var(--line));opacity:.6}
-.foot-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.foot-brand{display:flex;align-items:center;gap:11px;min-width:0}
-.foot-mark{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:flex;
-  align-items:center;justify-content:center;font-size:13px;font-weight:700;line-height:1;
-  color:var(--gold2);background:var(--gold-dim);
-  border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
-.foot-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
-.foot-title b{font-size:15px;font-weight:700;letter-spacing:-.1px;color:var(--txt)}
-.foot-ver{font:700 10.5px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
-  letter-spacing:.06em;color:var(--gold);padding:3px 6px;border-radius:5px;
-  background:var(--gold-dim);border:1px solid color-mix(in srgb,var(--gold) 32%,transparent)}
-.foot-slogan{margin:0;font-size:12.8px;color:var(--muted);letter-spacing:.02em}
-.foot-meta{margin-top:15px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;
-  font:11.8px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
-  color:var(--faint);letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.foot-meta .dot{flex:0 0 auto;width:3px;height:3px;border-radius:50%;background:var(--line2)}
-.foot-meta .sp{flex:1 1 20px;min-width:12px}
+/* 极简收束：一条细线 → 一句箴言 → 一行落款，居中留白 */
+.foot{margin-top:92px;padding:64px 0 2px;position:relative;text-align:center}
+.foot::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--line2) 26%,
+    color-mix(in srgb,var(--gold) 55%,var(--line2)) 50%,var(--line2) 74%,transparent);
+  opacity:.55}
+/* 细线中央的小菱形：一个收束点，不做装饰堆叠 */
+.foot::after{content:"";position:absolute;top:-2px;left:50%;width:5px;height:5px;
+  margin-left:-2.5px;transform:rotate(45deg);
+  background:var(--bg);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.foot-line{margin:0;font-size:23px;font-weight:400;line-height:1.55;
+  color:color-mix(in srgb,var(--txt) 88%,transparent);
+  letter-spacing:.5em;text-indent:.5em}
+.foot-line i{font-style:normal;font-weight:400;
+  color:color-mix(in srgb,var(--gold) 72%,var(--line2))}
+.foot-sign{margin:21px 0 0;font-size:12px;font-weight:400;line-height:1.7;
+  color:var(--faint);letter-spacing:.3em;text-indent:.3em}
+.foot-sign b{font-weight:400;color:color-mix(in srgb,var(--gold) 62%,var(--muted))}
+.foot-sign .sep{padding:0 .12em;opacity:.7}
 /* ══════ 三端适配：桌面（>1024）/ 平板（641-1024）/ 手机（≤640） ══════ */
 
 /* 平板 */
@@ -306,11 +305,9 @@ mark{background:var(--gold-dim);color:var(--gold2);border-radius:3px;padding:0 2
   td.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
   .tag{font-size:10.5px;margin:0;padding:1px 6px}
 
-  .foot{margin-top:40px;padding-top:22px}
-  .foot-top{flex-direction:column;align-items:flex-start;gap:10px}
-  .foot-slogan{font-size:12.4px}
-  .foot-meta{font-size:11px;gap:7px;margin-top:12px}
-  .foot-meta .sp{flex-basis:100%;min-width:0;height:0}
+  .foot{margin-top:62px;padding:46px 0 2px}
+  .foot-line{font-size:18px;letter-spacing:.36em;text-indent:.36em}
+  .foot-sign{font-size:10.6px;margin-top:17px;letter-spacing:.22em;text-indent:.22em}
   #tt{top:12px;right:12px;width:40px;height:40px;font-size:16px}
   #top{right:12px;bottom:calc(16px + env(safe-area-inset-bottom));width:40px;height:40px}
 }
@@ -342,6 +339,14 @@ mark{background:var(--gold-dim);color:var(--gold2);border-radius:3px;padding:0 2
   td.what::before,td.gain::before{content:none}
   .book.fold table,.book.fold .use{display:table}
   .book{break-inside:avoid}
+  /* 打印时收窄间距并整块不拆行：否则箴言与落款会被分到两页 */
+  .foot{margin-top:26px;padding-top:18px;break-inside:avoid-page}
+  .foot-line{color:#101010;font-size:17px;letter-spacing:.34em;text-indent:.34em}
+  .foot-line i{color:#5c4318}
+  .foot-sign{color:#5f5f5f}
+  .foot-sign b{color:#5c4318}
+  .foot::before{background:#c8c8c8;opacity:1}
+  .foot::after{border-color:#8a6a2f}
 }
 </style></head>
 <body>
@@ -948,21 +953,8 @@ mark{background:var(--gold-dim);color:var(--gold2);border-radius:3px;padding:0 2
 <div class="empty" id="empty">没有匹配的条目，换个关键词试试。</div>
 
 <footer class="foot">
-  <div class="foot-top">
-    <div class="foot-brand">
-      <span class="foot-mark" aria-hidden="true">索</span>
-      <div class="foot-title"><b>终身认知进阶索引手册</b><span class="foot-ver">2.0</span></div>
-    </div>
-    <p class="foot-slogan">遇到问题先查，再翻原书</p>
-  </div>
-  <div class="foot-meta">
-    <span>语料 34 部</span><span class="dot"></span>
-    <span>条目 355 节</span><span class="dot"></span>
-    <span>归类 6 域</span>
-    <span class="sp"></span>
-    <span>最后更新 2026-12-07</span><span class="dot"></span>
-    <span>个人研习</span>
-  </div>
+  <p class="foot-line">慢读<i>·</i>深知<i>·</i>笃行</p>
+  <p class="foot-sign">二〇二六 · 冬<span class="sep">·</span><b>问心</b> 修订</p>
 </footer>
 </div>
 <script>
