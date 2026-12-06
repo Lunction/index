@@ -1,181 +1,218 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>个人能力知识索引 · 34 部教材章节提要</title>
+<meta name="color-scheme" content="dark light">
+<title>个人能力知识索引手册 · 35 部教材 365 段提要</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
-  --bg:#f7f7f9; --panel:#ffffff; --panel2:#fbfbfd; --border:#e6e7ec; --border2:#d8dae2;
-  --text:#1c1f27; --muted:#6b7280; --faint:#9aa1ae;
-  --brand:#6d28d9; --brand2:#8b5cf6; --brand-soft:#f3efff;
-  --code:#f4f5f8; --shadow:0 1px 2px rgba(16,20,32,.05),0 6px 20px rgba(16,20,32,.05);
-  --row-alt:#fbfbfd; --head:#f2f3f7;
-  --c1:#7c3aed; --c2:#0ea5e9; --c3:#10b981; --c4:#f59e0b; --c5:#ec4899; --c6:#ef4444;
+  --bg:#07080a; --panel:#0d0f13; --panel2:#111318;
+  --line:rgba(255,255,255,.072); --line2:rgba(255,255,255,.14);
+  --txt:#eae7e0; --muted:#a29c91; --faint:#6f6a61;
+  --gold:#c8a86b; --gold2:#e8d1a0; --gold-dim:rgba(200,168,107,.13);
+  --head:rgba(255,255,255,.032); --row:rgba(255,255,255,.018);
+  --glow1:rgba(200,168,107,.11); --glow2:rgba(96,74,140,.13);
+  --shadow:0 24px 48px -28px rgba(0,0,0,.95), 0 1px 0 rgba(255,255,255,.04) inset;
+  --noise-op:.06; --noise-blend:overlay;
 }
-html[data-theme="dark"]{
-  --bg:#0d0f14; --panel:#15181f; --panel2:#191d26; --border:#272c37; --border2:#333a48;
-  --text:#e6e8ee; --muted:#9aa3b2; --faint:#78818f;
-  --brand:#a78bfa; --brand2:#c4b5fd; --brand-soft:#1e1b33;
-  --code:#1b1f28; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.28);
-  --row-alt:#181c24; --head:#1a1e27;
-  --c1:#a78bfa; --c2:#38bdf8; --c3:#34d399; --c4:#fbbf24; --c5:#f472b6; --c6:#f87171;
+html[data-theme="light"]{
+  --bg:#efece4; --panel:#fffefc; --panel2:#f8f5ee;
+  --line:rgba(28,22,12,.13); --line2:rgba(28,22,12,.22);
+  --txt:#1b1813; --muted:#6a6358; --faint:#948c7f;
+  --gold:#8a6a2f; --gold2:#6d5320; --gold-dim:rgba(160,124,58,.11);
+  --head:rgba(28,22,12,.035); --row:rgba(28,22,12,.014);
+  --glow1:rgba(200,168,107,.20); --glow2:rgba(150,130,190,.14);
+  --shadow:0 2px 3px rgba(40,32,18,.05), 0 18px 34px -24px rgba(40,32,18,.38), 0 1px 0 rgba(255,255,255,.95) inset;
+  --noise-op:.035; --noise-blend:multiply;
 }
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--text);
-  font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased;transition:background .18s ease,color .18s ease}
-a{color:var(--brand);text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px 80px}
+body{
+  background:
+    radial-gradient(1100px 620px at 12% -8%, var(--glow1), transparent 62%),
+    radial-gradient(900px 520px at 92% 2%, var(--glow2), transparent 58%),
+    var(--bg);
+  color:var(--txt);
+  font:15px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  transition:background .2s ease,color .2s ease;
+}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");background-size:140px 140px;
+  opacity:var(--noise-op);mix-blend-mode:var(--noise-blend)}
+a{color:var(--gold);text-decoration:none}
+::selection{background:var(--gold-dim);color:var(--txt)}
 
-/* ── 主题按钮 ── */
-#tt{position:fixed;top:16px;right:18px;z-index:60;width:40px;height:40px;border-radius:999px;
-  border:1px solid var(--border2);background:var(--panel);color:var(--text);font-size:17px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:transform .15s}
-#tt:hover{transform:scale(1.07)}
+/* ── 控件 ── */
+#tt{position:fixed;top:18px;right:20px;z-index:80;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line2);background:color-mix(in srgb,var(--panel) 82%,transparent);
+  color:var(--txt);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);transition:.18s}
+#tt:hover{border-color:var(--gold);color:var(--gold)}
+#top{position:fixed;right:20px;bottom:24px;z-index:80;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line2);background:color-mix(in srgb,var(--panel) 82%,transparent);color:var(--muted);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);
+  opacity:0;transform:translateY(8px);transition:.22s;pointer-events:none}
+#top.show{opacity:1;transform:none;pointer-events:auto}
+#top:hover{color:var(--gold);border-color:var(--gold)}
 
-/* ── Hero ── */
-.hero{margin:0 -22px 0;padding:52px 22px 40px;color:#fff;
-  background:linear-gradient(135deg,#4c1d95 0%,#6d28d9 45%,#7c3aed 100%);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:340px;height:340px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%)}
-.hero .inner{max-width:1180px;margin:0 auto;position:relative;z-index:1}
-.hero .en{font-size:10.5px;letter-spacing:.22em;color:rgba(255,255,255,.62);
-  font-weight:600;margin-bottom:10px}
-.hero h1{margin:0 0 10px;font-size:31px;line-height:1.28;font-weight:750;letter-spacing:-.4px}
-.hero p{margin:0;font-size:14.5px;color:rgba(255,255,255,.86);max-width:760px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:5px 12px;border-radius:999px;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);white-space:nowrap}
+/* ── 头部 ── */
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px 90px}
+.hero{padding:64px 0 30px;border-bottom:1px solid var(--line);position:relative}
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.55}
+.hero .en{font:600 10.5px/1 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.34em;color:var(--gold);opacity:.85;margin-bottom:16px;text-transform:uppercase}
+.hero h1{margin:0 0 14px;font-size:42px;line-height:1.16;font-weight:800;letter-spacing:-1.4px;
+  background:linear-gradient(176deg,var(--txt) 12%,color-mix(in srgb,var(--txt) 62%,var(--gold)) 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:0;max-width:730px;font-size:14.6px;color:var(--muted);line-height:1.85}
+.hero .lead b{color:var(--txt);font-weight:600}
+.stats{display:flex;gap:0;margin-top:30px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));overflow:hidden;box-shadow:var(--shadow)}
+.stat{flex:1;padding:16px 20px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .v{font:700 22px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--gold2);
+  letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.stat .k{font-size:11.5px;letter-spacing:.16em;color:var(--faint);margin-top:5px;text-transform:uppercase}
 
 /* ── 工具条 ── */
-.bar{position:sticky;top:0;z-index:40;margin:0 -22px;padding:12px 22px;
-  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--border)}
-.bar .inner{max-width:1180px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.sbox{position:relative;flex:1 1 300px;min-width:220px}
-.sbox input{width:100%;padding:10px 36px 10px 36px;border-radius:10px;border:1px solid var(--border2);
-  background:var(--panel);color:var(--text);font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
-.sbox input:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
-.sbox .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:14px}
-.sbox kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--faint);
-  border:1px solid var(--border2);border-radius:5px;padding:1px 6px;background:var(--code)}
+.bar{position:sticky;top:0;z-index:60;margin:0 -24px;padding:13px 24px;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px) saturate(120%);
+  border-bottom:1px solid var(--line)}
+.bar .inner{max-width:1200px;margin:0 auto;display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.sbox{position:relative;flex:1 1 280px;min-width:210px}
+.sbox input{width:100%;padding:10px 40px 10px 36px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--panel);color:var(--txt);font-size:13.6px;outline:none;transition:.16s}
+.sbox input::placeholder{color:var(--faint)}
+.sbox input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim)}
+.sbox .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:13px}
+.sbox kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:11px/1 ui-monospace,monospace;
+  color:var(--faint);border:1px solid var(--line2);border-radius:5px;padding:3px 6px;background:var(--panel2)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-size:12.6px;padding:7px 13px;border-radius:999px;border:1px solid var(--border2);
-  background:var(--panel);color:var(--muted);cursor:pointer;white-space:nowrap;transition:.14s}
-.chip:hover{color:var(--text);border-color:var(--brand)}
-.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
-.qk{font-size:12.2px;padding:4px 10px;border-radius:7px;border:1px dashed var(--border2);
-  background:transparent;color:var(--muted);cursor:pointer}
-.qk:hover{color:var(--brand);border-color:var(--brand)}
-.mini{font-size:12.4px;padding:7px 12px;border-radius:9px;border:1px solid var(--border2);
-  background:var(--panel);color:var(--muted);cursor:pointer}
-.mini:hover{color:var(--text)}
-#cnt{font-size:12.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+.chip{font-size:12.4px;padding:7px 13px;border-radius:8px;border:1px solid var(--line2);
+  background:transparent;color:var(--muted);cursor:pointer;transition:.16s;white-space:nowrap}
+.chip:hover{color:var(--txt);border-color:var(--gold)}
+.chip.on{background:var(--gold-dim);border-color:var(--gold);color:var(--gold2);font-weight:600}
+.mini{font-size:12.2px;padding:7px 11px;border-radius:8px;border:1px solid var(--line);
+  background:transparent;color:var(--faint);cursor:pointer;transition:.16s}
+.mini:hover{color:var(--gold);border-color:var(--gold)}
+#cnt{font:12px/1 ui-monospace,monospace;color:var(--faint);margin-left:auto;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
 
 /* ── 说明 ── */
-.note{margin:24px 0 8px;padding:14px 18px;border-radius:12px;font-size:13.2px;line-height:1.75;
-  background:var(--brand-soft);border-left:3px solid var(--brand);color:var(--text)}
-.note b{color:var(--brand)}
+.note{margin:30px 0 6px;padding:16px 20px;border-radius:12px;font-size:13.1px;line-height:1.85;
+  color:var(--muted);border:1px solid var(--line);border-left:2px solid var(--gold);
+  background:linear-gradient(90deg,var(--gold-dim),transparent 70%)}
+.note b{color:var(--gold2);font-weight:600}
+.qk{font-size:12px;padding:4px 10px;border-radius:7px;border:1px dashed var(--line2);
+  background:transparent;color:var(--muted);cursor:pointer;transition:.15s}
+.qk:hover{color:var(--gold2);border-color:var(--gold);background:var(--gold-dim)}
 
 /* ── 分类 ── */
-.cat{margin:36px 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.cat h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.2px}
-.cat span{font-size:12.8px;color:var(--muted)}
-.cat .num{font-size:12px;color:#fff;background:var(--brand);border-radius:6px;padding:2px 8px;font-weight:600}
+.cat{margin:46px 0 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cat .num{font:600 11px/1 ui-monospace,monospace;color:var(--gold);border:1px solid var(--gold-dim);
+  background:var(--gold-dim);border-radius:6px;padding:5px 8px;letter-spacing:.08em}
+.cat h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.2px}
+.cat .desc{font-size:12.6px;color:var(--faint)}
+.cat .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent);min-width:40px}
 
 /* ── 书卡 ── */
-.book{background:var(--panel);border:1px solid var(--border);border-radius:14px;margin:0 0 16px;
-  box-shadow:var(--shadow);overflow:hidden}
-.bh{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;cursor:pointer;user-select:none;
-  border-bottom:1px solid var(--border)}
-.bh:hover{background:var(--panel2)}
-.bh .idx{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);
-  border-radius:7px;padding:3px 8px;margin-top:2px;font-variant-numeric:tabular-nums}
+.book{border:1px solid var(--line);border-radius:14px;margin:0 0 14px;overflow:hidden;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:var(--shadow);
+  transition:border-color .2s,transform .2s}
+.book:hover{border-color:var(--line2)}
+.bh{display:flex;align-items:flex-start;gap:14px;padding:15px 18px;cursor:pointer;user-select:none}
+.bh .idx{flex:0 0 auto;font:600 11.5px/1 ui-monospace,monospace;color:var(--gold);
+  border:1px solid var(--line2);border-radius:6px;padding:5px 7px;margin-top:1px;
+  font-variant-numeric:tabular-nums}
 .bh .tt{flex:1;min-width:0}
-.bh .tt h3{margin:0;font-size:15.6px;font-weight:700;letter-spacing:-.2px}
-.bh .tt .pos{margin:3px 0 0;font-size:12.9px;color:var(--muted)}
-.bh .meta{flex:0 0 auto;display:flex;align-items:center;gap:10px;margin-top:2px}
-.bh .cnt{font-size:12px;color:var(--faint);white-space:nowrap}
-.bh .arw{color:var(--faint);font-size:12px;transition:transform .18s}
+.bh .tt h3{margin:0;font-size:15.4px;font-weight:700;letter-spacing:-.15px}
+.bh .tt .pos{margin:4px 0 0;font-size:12.7px;color:var(--muted)}
+.bh .meta{flex:0 0 auto;display:flex;align-items:center;gap:12px;margin-top:2px}
+.bh .cnt{font:11.5px/1 ui-monospace,monospace;color:var(--faint);white-space:nowrap}
+.bh .arw{color:var(--faint);font-size:10px;transition:transform .2s}
 .book.fold .arw{transform:rotate(-90deg)}
-.book.fold table{display:none}
-.use{padding:9px 18px;font-size:12.6px;color:var(--muted);background:var(--panel2);border-bottom:1px solid var(--border)}
-.use b{color:var(--brand)}
+.book.fold table,.book.fold .use{display:none}
+.use{padding:8px 18px 9px 18px;font-size:12.4px;color:var(--faint);border-top:1px solid var(--line)}
+.use b{color:var(--gold);font-weight:600}
 
-table{width:100%;border-collapse:collapse;font-size:13.4px}
-thead th{background:var(--head);color:var(--muted);font-weight:600;font-size:12.2px;text-align:left;
-  padding:9px 14px;border-bottom:1px solid var(--border);letter-spacing:.2px}
-tbody td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.62}
+table{width:100%;border-collapse:collapse;font-size:13.2px}
+thead th{background:var(--head);color:var(--faint);font-weight:600;text-align:left;
+  font-size:10.8px;letter-spacing:.08em;padding:9px 16px;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);text-transform:uppercase}
+tbody td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.66}
 tbody tr:last-child td{border-bottom:none}
-tbody tr:nth-child(even){background:var(--row-alt)}
-tbody tr:hover{background:color-mix(in srgb,var(--brand) 6%,transparent)}
-td.ch{width:22%;font-weight:600;color:var(--text);font-size:13px}
-td.what{width:36%;color:var(--text)}
+tbody tr{transition:background .14s}
+tbody tr:hover{background:var(--row)}
+tbody tr:hover td:first-child{box-shadow:inset 2px 0 0 var(--gold)}
+td.ch{width:24%;font-weight:650;color:var(--txt);font-size:12.7px}
+td.what{width:35%;color:color-mix(in srgb,var(--txt) 88%,var(--muted))}
 td.gain{width:26%;color:var(--muted)}
-td.tags{width:16%}
-.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;margin:0 3px 3px 0;
-  background:var(--brand-soft);color:var(--brand);border:1px solid transparent;white-space:nowrap;font-weight:500}
-.empty{padding:26px;text-align:center;color:var(--faint);font-size:13.5px;display:none}
+td.tags{width:15%
+mark{background:var(--gold-dim);color:var(--gold2);border-radius:3px;padding:0 2px}
+.tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:4px;margin:0 3px 3px 0;
+  color:var(--muted);border:1px solid var(--line2);white-space:nowrap}
+.empty{display:none;padding:40px;text-align:center;color:var(--faint);font-size:13px}
 
-.foot{margin-top:44px;padding-top:22px;border-top:1px solid var(--border);font-size:12.8px;color:var(--faint);line-height:1.85}
-.foot b{color:var(--muted)}
-@media(max-width:760px){
-  .hero h1{font-size:24px}
-  .wrap{padding:0 14px 60px}
-  .bar{margin:0 -14px;padding:10px 14px}
-  td.tags{display:none}
-  thead th:last-child{display:none}
-  td.ch{width:34%}td.what{width:36%}td.gain{width:28%}
-  table{font-size:12.8px}
-  #cnt{display:none}
+.foot{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:12.4px;color:var(--faint);line-height:1.95}
+.foot b{color:var(--muted);font-weight:600}
+@media(max-width:820px){
+  .hero h1{font-size:30px;letter-spacing:-.8px}
+  .hero{padding:48px 0 24px}
+  .stats{flex-wrap:wrap}.stat{flex:1 1 50%;border-bottom:1px solid var(--line)}
+  .wrap{padding:0 15px 70px}.bar{margin:0 -15px;padding:11px 15px}
+  td.tags,thead th:last-child{display:none}
+  td.ch{width:32%}td.what{width:38%}td.gain{width:30%}
+  table{font-size:12.6px}#cnt{display:none}
 }
 @media print{
-  #tt,.bar{display:none}
-  .book.fold table{display:table}
+  #tt,#top,.bar,.grain{display:none}
+  .book.fold table,.book.fold .use{display:table}
   .book{break-inside:avoid;box-shadow:none}
-  body{background:#fff}
+  body{background:#fff;color:#000}
 }
 </style></head>
 <body>
-<button id="tt" title="切换深浅色">🌙</button>
-<header class="hero"><div class="inner">
-  <div class="en">PERSONAL CAPABILITY KNOWLEDGE INDEX</div>
-  <h1>个人能力知识索引</h1>
-  <p>每章一条提要：<b>它在讲什么</b>（大白话）、<b>能提升哪项能力</b>、<b>什么时候该查它</b>。<br>
+<div class="grain"></div>
+<button id="tt" title="切换明暗（⌘/Ctrl 无用，直接点）">☾</button>
+<button id="top" title="回到顶部">↑</button>
+
+<div class="wrap">
+<header class="hero">
+  <div class="en">Personal Capability Knowledge Index</div>
+  <h1>个人能力知识索引手册</h1>
+  <p class="lead">35 部教材逐章拆成 365 段提要：<b>每段讲什么</b>（大白话）、<b>能提升哪项能力</b>、<b>什么时候该查它</b>。<br>
      按六大能力域归类，支持关键词检索——<b>按能力检索，不按书目通读</b>。</p>
-  <div class="pills">
-    <span class="pill">📚 34 部教材</span>
-    <span class="pill">🧩 316 条章节提要</span>
-    <span class="pill">🗂 6 大能力域</span>
-    <span class="pill">🔍 关键词即时检索</span>
-    <span class="pill">🌗 支持深色模式</span>
+  <div class="stats">
+    <div class="stat"><div class="v">34</div><div class="k">部教材</div></div>
+    <div class="stat"><div class="v">355</div><div class="k">段章节提要</div></div>
+    <div class="stat"><div class="v">6</div><div class="k">大能力域</div></div>
+    <div class="stat"><div class="v">0</div><div class="k">处「另见原文」省略</div></div>
   </div>
-</div></header>
+</header>
 
 <div class="bar"><div class="inner">
-  <div class="sbox"><span class="ic">🔍</span>
+  <div class="sbox"><span class="ic">⌕</span>
     <input id="q" type="search" placeholder="搜问题、搜能力、搜书名：如 拖延 / 汇报 / 定价" autocomplete="off">
     <kbd>/</kbd></div>
-  <div class="chips">
-    <button class="chip on" data-cat="all">全部</button><button class="chip" data-cat="底盘">认知自我</button><button class="chip" data-cat="思维">思维</button><button class="chip" data-cat="学习">学习</button><button class="chip" data-cat="行动">行动</button><button class="chip" data-cat="表达">表达</button><button class="chip" data-cat="商业">商业</button>
-  </div>
-  <button class="mini" id="expandAll">全部展开</button>
-  <button class="mini" id="foldAll">全部收起</button>
+  <div class="chips"><button class="chip on" data-cat="all">全部</button><button class="chip" data-cat="底盘">认知</button><button class="chip" data-cat="思维">思维</button><button class="chip" data-cat="学习">学习</button><button class="chip" data-cat="行动">行动</button><button class="chip" data-cat="表达">表达</button><button class="chip" data-cat="商业">商业</button></div>
+  <button class="mini" id="expandAll">展开</button>
+  <button class="mini" id="foldAll">收起</button>
   <span id="cnt"></span>
 </div></div>
 
-<div class="wrap">
 <div class="note">
   <b>检索方式：</b>① 先按「你当下最痛的那件事」搜关键词（拖延／汇报／定价／吵架），不要从头读；
-  ② 每个条目都写了「能提升什么」，那是判断要不要翻这本书的唯一标准；
-  ③ 章节名取自原文目录，个别书（如《故事力》《如何说话滴水不漏》）按主题合并了相邻小节，已在章节列注明范围。<br>
+  ② 每条都写了「能提升什么」，那是判断要不要翻这本书的唯一标准；
+  ③ 条目一律取自原书目录层级、<b>逐条列全、未做跨章合并</b>，也没有「另有 N 条见原文」这类省略，可直接回原文定位。<br>
   <b>常用查询：</b><button class="qk" data-k="拖延">拖延</button><button class="qk" data-k="汇报">汇报</button><button class="qk" data-k="客户">客户</button><button class="qk" data-k="定价">定价</button><button class="qk" data-k="吵架">吵架</button><button class="qk" data-k="学不会">学不会</button><button class="qk" data-k="没动力">没动力</button><button class="qk" data-k="情绪">情绪</button><button class="qk" data-k="复盘">复盘</button><button class="qk" data-k="成交">成交</button>
 </div>
-<div class="cat" data-cat="底盘"><span class="num">1</span><h2>底盘 · 认知与自我</h2><span>你是谁、你被什么限制住、你的底气从哪来　·　共 8 本 / 80 章</span></div>
+<div class="cat" data-cat="底盘"><span class="num">01</span><h2>底盘 · 认知与自我</h2><span class="desc">你是谁、你被什么限制住、你的底气从哪来</span><span class="rule"></span><span class="desc">8 本 · 82 段</span></div>
 <section class="book" data-cat="底盘">
-  <div class="bh"><span class="idx">01</span><div class="tt"><h3>《人是怎么变强的》</h3><p class="pos">十个维度各给一套做法，从认知一路排到财富</p></div><div class="meta"><span class="cnt">10 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>不知道自己该先补哪一块时，用它做体检</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">01</span><div class="tt"><h3>《人是怎么变强的》</h3><p class="pos">十个维度各给一套做法，从认知一路排到财富</p></div><div class="meta"><span class="cnt">10 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>不知道自己该先补哪一块时，用它做体检</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 为什么越努力越焦虑</td><td class="what">焦虑不是因为不努力，是方向没校准；先换操作系统，再谈加倍努力。</td><td class="gain">自我诊断，能说清自己卡在哪一层</td><td class="tags"><span class="tag">焦虑</span><span class="tag">认知</span><span class="tag">诊断</span></td></tr>
     <tr><td class="ch">第2章 情绪内耗耗尽心力</td><td class="what">情绪不用压，要给它出口和规则；内耗是反复想却没动作。</td><td class="gain">减少空转，把心力还给正事</td><td class="tags"><span class="tag">情绪</span><span class="tag">内耗</span></td></tr>
     <tr><td class="ch">第3章 学了很多却用不上</td><td class="what">知识不是能力，能反复交付出去的才算；要练到能换结果。</td><td class="gain">把输入转成可交付的技能</td><td class="tags"><span class="tag">学习</span><span class="tag">能力</span></td></tr>
@@ -189,9 +226,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="底盘">
-  <div class="bh"><span class="idx">02</span><div class="tt"><h3>《认知主权：打破穷困因果链》</h3><p class="pos">你的想法有多少真是自己的？拆掉被植入的人生脚本</p></div><div class="meta"><span class="cnt">9 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>总觉得自己「应该」怎样，却说不清为什么时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">02</span><div class="tt"><h3>《认知主权：打破穷困因果链》</h3><p class="pos">你的想法有多少真是自己的？拆掉被植入的人生脚本</p></div><div class="meta"><span class="cnt">9 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>总觉得自己「应该」怎样，却说不清为什么时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 你不是懒，是被多巴胺陷阱驯化了</td><td class="what">刷手机停不下来，不是快乐，是被「下一个可能有惊喜」钩住了。</td><td class="gain">识别成瘾机制，夺回注意力</td><td class="tags"><span class="tag">多巴胺</span><span class="tag">成瘾</span><span class="tag">注意力</span></td></tr>
     <tr><td class="ch">第2章 你的三观可能只是营销策略</td><td class="what">很多「应该」是别人卖给你的，不是你选的。</td><td class="gain">分辨哪些信念真正属于自己</td><td class="tags"><span class="tag">价值观</span><span class="tag">营销</span></td></tr>
     <tr><td class="ch">第3章 上层社会不教的因果护城河</td><td class="what">普通人看结果，少数人看因果链；看到链条才谈得上改。</td><td class="gain">从看现象转到看机制</td><td class="tags"><span class="tag">因果</span><span class="tag">阶层</span></td></tr>
@@ -204,9 +241,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="底盘">
-  <div class="bh"><span class="idx">03</span><div class="tt"><h3>《破局：普通人系统性成长与突围指南》</h3><p class="pos">困住你的不是努力不够，是站位和系统不对</p></div><div class="meta"><span class="cnt">12 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>感觉怎么努力都在原地打转时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">03</span><div class="tt"><h3>《破局：普通人系统性成长与突围指南》</h3><p class="pos">困住你的不是努力不够，是站位和系统不对</p></div><div class="meta"><span class="cnt">12 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>感觉怎么努力都在原地打转时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 你不是不够努力，而是困在错误系统里</td><td class="what">稀缺心态让人只看眼前，越缺越短视，越短视越缺。</td><td class="gain">识别自己正被什么稀缺卡住</td><td class="tags"><span class="tag">稀缺</span><span class="tag">系统</span></td></tr>
     <tr><td class="ch">第2章 机会在哪里？做局内人</td><td class="what">机会在圈内先流通，先靠近信息源，再谈判断。</td><td class="gain">进入有价值的信息圈层</td><td class="tags"><span class="tag">机会</span><span class="tag">圈层</span></td></tr>
     <tr><td class="ch">第3章 构建你的认知护城河</td><td class="what">信息源质量决定判断上限，垃圾进必然垃圾出。</td><td class="gain">建立信息筛选标准</td><td class="tags"><span class="tag">信息</span><span class="tag">认知</span></td></tr>
@@ -222,9 +259,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="底盘">
-  <div class="bh"><span class="idx">04</span><div class="tt"><h3>《突破路径依赖的认知操作系统》</h3><p class="pos">为什么明知该改却改不动——惯性、沉没成本、舒适区</p></div><div class="meta"><span class="cnt">10 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>道理都懂，就是动不了的时候</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">04</span><div class="tt"><h3>《突破路径依赖的认知操作系统》</h3><p class="pos">为什么明知该改却改不动——惯性、沉没成本、舒适区</p></div><div class="meta"><span class="cnt">10 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>道理都懂，就是动不了的时候</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 惯性的双面镜</td><td class="what">惯性一半是效率，一半是枷锁；先分清你被哪一半绑住。</td><td class="gain">看懂自己的惯性从哪来</td><td class="tags"><span class="tag">惯性</span></td></tr>
     <tr><td class="ch">第2章 路径依赖——历史的阴影</td><td class="what">早期一个小选择，会决定后面几十步能走哪。</td><td class="gain">找出自己被哪次选择锁住</td><td class="tags"><span class="tag">路径依赖</span></td></tr>
     <tr><td class="ch">第3章 习惯的力量——大脑节能</td><td class="what">习惯是大脑为省电写的程序，不是性格。</td><td class="gain">用习惯设计代替意志力</td><td class="tags"><span class="tag">习惯</span></td></tr>
@@ -238,9 +275,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="底盘">
-  <div class="bh"><span class="idx">05</span><div class="tt"><h3>《如何建立底层自信》</h3><p class="pos">自信不是喊出来的，是一条条证据攒出来的</p></div><div class="meta"><span class="cnt">8 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>一遇否定就塌、总在等别人认可时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">05</span><div class="tt"><h3>《如何建立底层自信》</h3><p class="pos">自信不是喊出来的，是一条条证据攒出来的</p></div><div class="meta"><span class="cnt">8 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>一遇否定就塌、总在等别人认可时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 自信的假象</td><td class="what">靠成绩撑起来的自信，一次失败就塌。</td><td class="gain">分清真自信与假自信</td><td class="tags"><span class="tag">自信</span><span class="tag">假象</span></td></tr>
     <tr><td class="ch">第2章 自信的第一性原理</td><td class="what">自信＝可重复的能力＋被验证的记录。</td><td class="gain">拿到可复用的自信公式</td><td class="tags"><span class="tag">自信</span><span class="tag">原理</span></td></tr>
     <tr><td class="ch">第3章 情绪负债清算</td><td class="what">过去的羞辱和否定，还在悄悄扣你的底气。</td><td class="gain">清理旧账，停止自我攻击</td><td class="tags"><span class="tag">情绪负债</span></td></tr>
@@ -252,9 +289,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="底盘">
-  <div class="bh"><span class="idx">06</span><div class="tt"><h3>《优势杠杆：从平庸到不可替代》</h3><p class="pos">别再补短板了，把长板拉到别人够不着</p></div><div class="meta"><span class="cnt">9 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>总在补弱项、越补越累时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">06</span><div class="tt"><h3>《优势杠杆：从平庸到不可替代》</h3><p class="pos">别再补短板了，把长板拉到别人够不着</p></div><div class="meta"><span class="cnt">10 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>总在补弱项、越补越累时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 停止盲目补短</td><td class="what">补短板最多到及格，拉长板才能到不可替代。</td><td class="gain">调整投入方向</td><td class="tags"><span class="tag">优势</span><span class="tag">短板</span></td></tr>
     <tr><td class="ch">第2章 内视＋测评：锁定天赋原码</td><td class="what">从你反复被夸的事里找，不从测评结果里选。</td><td class="gain">定位真实才干</td><td class="tags"><span class="tag">天赋</span><span class="tag">测评</span></td></tr>
     <tr><td class="ch">第3章 外显：他者镜像与市场反馈</td><td class="what">优势必须被外部验证过，才算优势。</td><td class="gain">用反馈校正自我认知</td><td class="tags"><span class="tag">反馈</span><span class="tag">验证</span></td></tr>
@@ -263,13 +300,14 @@ td.tags{width:16%}
     <tr><td class="ch">第6章 护城河：反脆弱系统</td><td class="what">让别人短期学不会、替代成本高。</td><td class="gain">建立个人壁垒</td><td class="tags"><span class="tag">护城河</span></td></tr>
     <tr><td class="ch">第7章 协同：用长板换世界长板</td><td class="what">短板外包，长板交换，不必什么都会。</td><td class="gain">合作与交换策略</td><td class="tags"><span class="tag">协同</span></td></tr>
     <tr><td class="ch">第8章 迭代：重塑优势边界</td><td class="what">优势会过期，今天的长板三年后可能是标配。</td><td class="gain">持续更新能力结构</td><td class="tags"><span class="tag">迭代</span></td></tr>
-    <tr><td class="ch">第9章 身份重塑：从做事到成为</td><td class="what">从「我会做」走到「我就是做这个的人」。</td><td class="gain">身份认同与定位表达</td><td class="tags"><span class="tag">身份</span></td></tr>
+    <tr><td class="ch">第9章 身份重塑：从做事到成为</td><td class="what">从「我会做」走到「我认这个身份」。</td><td class="gain">身份认同与定位表达</td><td class="tags"><span class="tag">身份</span></td></tr>
+    <tr><td class="ch">附录 优势识别工具与30天微行动</td><td class="what">盖洛普 34 项才干清单＋30 天每天一个微动作。</td><td class="gain">把优势认知变成行为</td><td class="tags"><span class="tag">附录</span><span class="tag">才干</span><span class="tag">30天</span></td></tr>
   </tbody></table>
 </section>
 <section class="book" data-cat="底盘">
-  <div class="bh"><span class="idx">07</span><div class="tt"><h3>《如何投资自己》</h3><p class="pos">把自己当公司经营：资产、负债、定价</p></div><div class="meta"><span class="cnt">12 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>算不清该往哪投时间与钱时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">07</span><div class="tt"><h3>《如何投资自己》</h3><p class="pos">把自己当公司经营：资产、负债、定价</p></div><div class="meta"><span class="cnt">13 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>算不清该往哪投时间与钱时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 把自己当成一家公司</td><td class="what">时间是成本，能力是资产，情绪是负债。</td><td class="gain">建立投入产出视角</td><td class="tags"><span class="tag">自我经营</span></td></tr>
     <tr><td class="ch">第2章 找到最擅长的点扎下去</td><td class="what">一点深过十点浅。</td><td class="gain">专业深耕方向</td><td class="tags"><span class="tag">专精</span></td></tr>
     <tr><td class="ch">第3章 光有一招鲜还不够</td><td class="what">专业＋全局才值钱，只专业容易被替代。</td><td class="gain">补上全局理解</td><td class="tags"><span class="tag">全局</span></td></tr>
@@ -282,12 +320,13 @@ td.tags{width:16%}
     <tr><td class="ch">第10章 敢于放弃才是战略定力</td><td class="what">放弃不是失败，是把资源挪到更值的地方。</td><td class="gain">取舍判断</td><td class="tags"><span class="tag">放弃</span></td></tr>
     <tr><td class="ch">第11章 学习是一辈子的事</td><td class="what">别指望学完就躺平，能力会贬值。</td><td class="gain">长期学习节奏</td><td class="tags"><span class="tag">终身学习</span></td></tr>
     <tr><td class="ch">第12章 投资的终点是活得像自己</td><td class="what">目标是自洽，不是别人眼里的成功。</td><td class="gain">校准自己的价值排序</td><td class="tags"><span class="tag">自洽</span></td></tr>
+    <tr><td class="ch">结语 十二章其实是一条自我经营路径</td><td class="what">做事、定价、放弃、长期，四段合成一条线。</td><td class="gain">把全书串成一条路径</td><td class="tags"><span class="tag">结语</span><span class="tag">路径</span></td></tr>
   </tbody></table>
 </section>
 <section class="book" data-cat="底盘">
-  <div class="bh"><span class="idx">08</span><div class="tt"><h3>《清醒的减法》</h3><p class="pos">不是做得更多，是砍得更狠</p></div><div class="meta"><span class="cnt">10 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>事情越做越多、越做越乱时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">08</span><div class="tt"><h3>《清醒的减法》</h3><p class="pos">不是做得更多，是砍得更狠</p></div><div class="meta"><span class="cnt">10 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>事情越做越多、越做越乱时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 少定目标，反而更容易完成</td><td class="what">目标越多，注意力越碎，最后一个都推不动。</td><td class="gain">目标收敛到一到两个</td><td class="tags"><span class="tag">目标</span><span class="tag">减法</span></td></tr>
     <tr><td class="ch">第2章 先不做，想清楚再行动</td><td class="what">想清楚不是想很久，是想明白关键假设。</td><td class="gain">决策前置，少返工</td><td class="tags"><span class="tag">思考</span><span class="tag">决策</span></td></tr>
     <tr><td class="ch">第3章 该放弃时不放弃才是愚蠢</td><td class="what">坚持也有成本，方向错了越坚持越远。</td><td class="gain">止损判断</td><td class="tags"><span class="tag">放弃</span></td></tr>
@@ -300,11 +339,11 @@ td.tags{width:16%}
     <tr><td class="ch">第10章 慢就是快，退就是进</td><td class="what">长期复利需要留白，不是塞满。</td><td class="gain">掌握自己的节奏</td><td class="tags"><span class="tag">节奏</span></td></tr>
   </tbody></table>
 </section>
-<div class="cat" data-cat="思维"><span class="num">2</span><h2>思维 · 想清楚</h2><span>遇到问题怎么拆、怎么判断、怎么讲明白　·　共 6 本 / 49 章</span></div>
+<div class="cat" data-cat="思维"><span class="num">02</span><h2>思维 · 想清楚</h2><span class="desc">遇到问题怎么拆、怎么判断、怎么讲明白</span><span class="rule"></span><span class="desc">6 本 · 49 段</span></div>
 <section class="book" data-cat="思维">
-  <div class="bh"><span class="idx">09</span><div class="tt"><h3>《5W2H七问分析法》</h3><p class="pos">把任何一件事问全七个问题，决策就不再漏项</p></div><div class="meta"><span class="cnt">6 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>做计划、写方案、开需求会前</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">09</span><div class="tt"><h3>《5W2H七问分析法》</h3><p class="pos">把任何一件事问全七个问题，决策就不再漏项</p></div><div class="meta"><span class="cnt">6 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>做计划、写方案、开需求会前</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">序言 为什么你总在忙却没赢</td><td class="what">忙不等于有效，缺的是把事问全的习惯。</td><td class="gain">建立自我检查意识</td><td class="tags"><span class="tag">忙</span><span class="tag">习惯</span></td></tr>
     <tr><td class="ch">第1章 为什么你总在救火</td><td class="what">救火多，是因为问题发生前没人问清楚。</td><td class="gain">从救火转到预防</td><td class="tags"><span class="tag">救火</span><span class="tag">预防</span></td></tr>
     <tr><td class="ch">第2章 5W2H七问分析法</td><td class="what">What/Why/Who/When/Where/How/How much，七问固定顺序过一遍。</td><td class="gain">决策有骨架，不漏关键项</td><td class="tags"><span class="tag">5W2H</span><span class="tag">决策</span></td></tr>
@@ -314,9 +353,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="思维">
-  <div class="bh"><span class="idx">10</span><div class="tt"><h3>《结构化思考与表达》</h3><p class="pos">先说结论，再给三层理由——把混乱变成骨架</p></div><div class="meta"><span class="cnt">13 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>汇报、写方案、临场发言前</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">10</span><div class="tt"><h3>《结构化思考与表达》</h3><p class="pos">先说结论，再给三层理由——把混乱变成骨架</p></div><div class="meta"><span class="cnt">13 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>汇报、写方案、临场发言前</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 结构认知·混乱根源</td><td class="what">混乱不是内容太多，是没有骨架。</td><td class="gain">识别表达混乱的根因</td><td class="tags"><span class="tag">结构</span><span class="tag">混乱</span></td></tr>
     <tr><td class="ch">第2章 思考排序·先慢后快</td><td class="what">想的时候慢一点排顺序，说的时候才能快。</td><td class="gain">养成先排序再开口</td><td class="tags"><span class="tag">排序</span></td></tr>
     <tr><td class="ch">第3章 重点萃取·一刀切法</td><td class="what">一刀切出「必须留的」和「可以删的」。</td><td class="gain">快速提炼重点</td><td class="tags"><span class="tag">萃取</span><span class="tag">重点</span></td></tr>
@@ -333,9 +372,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="思维">
-  <div class="bh"><span class="idx">11</span><div class="tt"><h3>《如何培养系统化思维》</h3><p class="pos">别头痛医头，先看清背后的隐形网络</p></div><div class="meta"><span class="cnt">10 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>同一个问题反复出现时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">11</span><div class="tt"><h3>《如何培养系统化思维》</h3><p class="pos">别头痛医头，先看清背后的隐形网络</p></div><div class="meta"><span class="cnt">10 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>同一个问题反复出现时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 破除线性思维</td><td class="what">因果不是直线，是多个环节互相喂食。</td><td class="gain">看见回路而非单因果</td><td class="tags"><span class="tag">线性</span><span class="tag">回路</span></td></tr>
     <tr><td class="ch">第2章 戴上上帝眼镜</td><td class="what">拉远看整体，才看得见结构。</td><td class="gain">全局视角</td><td class="tags"><span class="tag">全局</span></td></tr>
     <tr><td class="ch">第3章 顺藤摸瓜找关联</td><td class="what">把要素之间的连线画出来，关系才显形。</td><td class="gain">画关系图</td><td class="tags"><span class="tag">关联</span></td></tr>
@@ -349,9 +388,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="思维">
-  <div class="bh"><span class="idx">12</span><div class="tt"><h3>《清晰力：想清楚、说明白、做到位》</h3><p class="pos">一条链：拆得开、讲得清、落得下</p></div><div class="meta"><span class="cnt">4 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>从想法到落地一条线走不通时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">12</span><div class="tt"><h3>《清晰力：想清楚、说明白、做到位》</h3><p class="pos">一条链：拆得开、讲得清、落得下</p></div><div class="meta"><span class="cnt">4 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>从想法到落地一条线走不通时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 想清楚：结构化拆解术</td><td class="what">把一团事拆成能判断的小块，问题才现形。</td><td class="gain">定义问题与拆解能力</td><td class="tags"><span class="tag">拆解</span></td></tr>
     <tr><td class="ch">第2章 说明白：结构化表达</td><td class="what">结论＋理由＋行动，三件套讲完再补充。</td><td class="gain">表达清晰有力</td><td class="tags"><span class="tag">表达</span></td></tr>
     <tr><td class="ch">第3章 做到位：结构化执行</td><td class="what">拆到动作、定到人、限到时，才叫执行。</td><td class="gain">把计划变成动作</td><td class="tags"><span class="tag">执行</span></td></tr>
@@ -359,9 +398,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="思维">
-  <div class="bh"><span class="idx">13</span><div class="tt"><h3>《问题终结者》</h3><p class="pos">六种力，专治「急着干、干错方向」</p></div><div class="meta"><span class="cnt">6 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>遇到复杂问题、团队吵不出结论时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">13</span><div class="tt"><h3>《问题终结者》</h3><p class="pos">六种力，专治「急着干、干错方向」</p></div><div class="meta"><span class="cnt">6 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>遇到复杂问题、团队吵不出结论时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 诊断力：先看清真问题</td><td class="what">八成的错，错在解决了一个不该解决的问题。</td><td class="gain">问题定义能力</td><td class="tags"><span class="tag">诊断</span></td></tr>
     <tr><td class="ch">第2章 思辨力：分清事实与想象</td><td class="what">把「我觉得」换成「证据是什么」。</td><td class="gain">停止内耗，回到事实</td><td class="tags"><span class="tag">事实</span><span class="tag">思辨</span></td></tr>
     <tr><td class="ch">第3章 系统力：六顶思考帽</td><td class="what">六个角度轮流想，避免不同角度混在一起吵。</td><td class="gain">多角度思考</td><td class="tags"><span class="tag">六顶帽</span></td></tr>
@@ -371,9 +410,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="思维">
-  <div class="bh"><span class="idx">14</span><div class="tt"><h3>《如何把复杂的东西讲明白？》</h3><p class="pos">讲不清多半不是嘴笨，是脑子没翻译</p></div><div class="meta"><span class="cnt">10 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>要给外行讲专业、给客户讲方案时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">14</span><div class="tt"><h3>《如何把复杂的东西讲明白？》</h3><p class="pos">讲不清多半不是嘴笨，是脑子没翻译</p></div><div class="meta"><span class="cnt">10 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>要给外行讲专业、给客户讲方案时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 你不是嘴笨，是脑子没翻译过</td><td class="what">讲不清＝没想清，先翻译再开口。</td><td class="gain">找到讲不清的真正原因</td><td class="tags"><span class="tag">翻译</span></td></tr>
     <tr><td class="ch">第2章 先把一团乱麻理成一根线头</td><td class="what">任何复杂内容都能压成一条主线。</td><td class="gain">提炼主线</td><td class="tags"><span class="tag">主线</span></td></tr>
     <tr><td class="ch">第3章 别扔术语砖头，搭常识的桥</td><td class="what">用对方已知的东西解释未知。</td><td class="gain">类比与打比方</td><td class="tags"><span class="tag">类比</span><span class="tag">术语</span></td></tr>
@@ -386,11 +425,11 @@ td.tags{width:16%}
     <tr><td class="ch">第10章 练到肌肉记住</td><td class="what">反复练到不用想，才算你的本事。</td><td class="gain">表达固化</td><td class="tags"><span class="tag">练习</span></td></tr>
   </tbody></table>
 </section>
-<div class="cat" data-cat="学习"><span class="num">3</span><h2>学习 · 学得会</h2><span>输入怎么进脑子、怎么留得住、怎么用得出　·　共 4 本 / 51 章</span></div>
+<div class="cat" data-cat="学习"><span class="num">03</span><h2>学习 · 学得会</h2><span class="desc">输入怎么进脑子、怎么留得住、怎么用得出</span><span class="rule"></span><span class="desc">4 本 · 51 段</span></div>
 <section class="book" data-cat="学习">
-  <div class="bh"><span class="idx">15</span><div class="tt"><h3>《如何进行穿透式学习》</h3><p class="pos">十二道工序，把知识从眼睛搬到手上</p></div><div class="meta"><span class="cnt">12 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>读了很多却用不上时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">15</span><div class="tt"><h3>《如何进行穿透式学习》</h3><p class="pos">十二道工序，把知识从眼睛搬到手上</p></div><div class="meta"><span class="cnt">12 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>读了很多却用不上时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 假性勤奋</td><td class="what">看得越多脑子越木，因为只是过眼没过手。</td><td class="gain">识别假学习</td><td class="tags"><span class="tag">假勤奋</span></td></tr>
     <tr><td class="ch">第2章 倒空旧水</td><td class="what">成见不扔，新知进不来。</td><td class="gain">先放下已有判断</td><td class="tags"><span class="tag">成见</span></td></tr>
     <tr><td class="ch">第3章 带钩去抓</td><td class="what">没有问题等于白看，先带问题再读。</td><td class="gain">带着问题输入</td><td class="tags"><span class="tag">提问</span><span class="tag">输入</span></td></tr>
@@ -406,9 +445,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="学习">
-  <div class="bh"><span class="idx">16</span><div class="tt"><h3>《学习力重塑》</h3><p class="pos">基于认知科学：记忆、理解、应用三段全打通</p></div><div class="meta"><span class="cnt">15 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>学习效率低、记不住、用不出时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">16</span><div class="tt"><h3>《学习力重塑》</h3><p class="pos">基于认知科学：记忆、理解、应用三段全打通</p></div><div class="meta"><span class="cnt">15 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>学习效率低、记不住、用不出时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">序言 学习的三大困境</td><td class="what">学得累、记不住、用不上，是三个不同病因。</td><td class="gain">定位自己的学习病灶</td><td class="tags"><span class="tag">诊断</span></td></tr>
     <tr><td class="ch">第1章 为什么学得这么累</td><td class="what">三大认知陷阱：重复阅读、划线、集中突击。</td><td class="gain">避开无效学习法</td><td class="tags"><span class="tag">陷阱</span></td></tr>
     <tr><td class="ch">第2章 高效学习的黄金三角</td><td class="what">记忆×理解×应用，任一环断了都白学。</td><td class="gain">建立学习三环模型</td><td class="tags"><span class="tag">黄金三角</span></td></tr>
@@ -427,9 +466,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="学习">
-  <div class="bh"><span class="idx">17</span><div class="tt"><h3>《如何快速成为陌生领域的专家》</h3><p class="pos">不靠十年磨一剑，靠拆解＋输出＋关键人</p></div><div class="meta"><span class="cnt">10 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>要快速进入一个全新领域时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">17</span><div class="tt"><h3>《如何快速成为陌生领域的专家》</h3><p class="pos">不靠十年磨一剑，靠拆解＋输出＋关键人</p></div><div class="meta"><span class="cnt">10 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>要快速进入一个全新领域时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 破除十年磨一剑的迷信</td><td class="what">专家速成靠路径，不靠时长。</td><td class="gain">建立正确预期</td><td class="tags"><span class="tag">速成</span></td></tr>
     <tr><td class="ch">第2章 第一性原理拆解术</td><td class="what">把陌生领域拆成乐高积木，先看零件再看整体。</td><td class="gain">快速摸清领域结构</td><td class="tags"><span class="tag">拆解</span><span class="tag">第一性</span></td></tr>
     <tr><td class="ch">第3章 构建活的知识体系</td><td class="what">从碎片信息到能决策的模型。</td><td class="gain">搭出可用的知识地图</td><td class="tags"><span class="tag">体系</span></td></tr>
@@ -443,9 +482,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="学习">
-  <div class="bh"><span class="idx">18</span><div class="tt"><h3>《频繁的记录自己 真的会改命》</h3><p class="pos">十四种记录，把模糊的人生变成可查的数据</p></div><div class="meta"><span class="cnt">14 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>总觉得日子过得糊、说不清钱去哪了时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">18</span><div class="tt"><h3>《频繁的记录自己 真的会改命》</h3><p class="pos">十四种记录，把模糊的人生变成可查的数据</p></div><div class="meta"><span class="cnt">14 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>总觉得日子过得糊、说不清钱去哪了时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 记忆全是骗局</td><td class="what">记忆会自动美化，落笔才是唯一真相。</td><td class="gain">用记录校正记忆偏差</td><td class="tags"><span class="tag">记录</span><span class="tag">记忆</span></td></tr>
     <tr><td class="ch">第2章 拒绝情绪垃圾场</td><td class="what">记事实和记感受要分开，否则越记越沉。</td><td class="gain">写清楚而不是写完</td><td class="tags"><span class="tag">情绪</span><span class="tag">事实</span></td></tr>
     <tr><td class="ch">第3章 完美主义是绝症</td><td class="what">烂开始才能救你，写一句也算。</td><td class="gain">降低记录门槛</td><td class="tags"><span class="tag">完美主义</span></td></tr>
@@ -462,11 +501,11 @@ td.tags{width:16%}
     <tr><td class="ch">第14章 看见自己真模式</td><td class="what">记录久了，模式自己浮出来。</td><td class="gain">发现自己的行为规律</td><td class="tags"><span class="tag">模式</span></td></tr>
   </tbody></table>
 </section>
-<div class="cat" data-cat="行动"><span class="num">4</span><h2>行动 · 做得到</h2><span>从定目标到启动、执行、复盘、养成习惯　·　共 6 本 / 47 章</span></div>
+<div class="cat" data-cat="行动"><span class="num">04</span><h2>行动 · 做得到</h2><span class="desc">从定目标到启动、执行、复盘、养成习惯</span><span class="rule"></span><span class="desc">6 本 · 48 段</span></div>
 <section class="book" data-cat="行动">
-  <div class="bh"><span class="idx">19</span><div class="tt"><h3>《目标破局：用SMART重构行动力》</h3><p class="pos">目标失败的真正原因，多半是写得不够具体</p></div><div class="meta"><span class="cnt">9 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>定了目标总是执行不下去时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">19</span><div class="tt"><h3>《目标破局：用SMART重构行动力》</h3><p class="pos">目标失败的真正原因，多半是写得不够具体</p></div><div class="meta"><span class="cnt">9 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>定了目标总是执行不下去时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">前言 为什么努力却无效</td><td class="what">努力无效，多是因为目标本身写得没法执行。</td><td class="gain">识别目标质量</td><td class="tags"><span class="tag">目标</span><span class="tag">无效</span></td></tr>
     <tr><td class="ch">第1章 目标迷雾</td><td class="what">大多数目标注定失败：模糊、无期限、无验收。</td><td class="gain">诊断自己的目标病</td><td class="tags"><span class="tag">目标</span><span class="tag">迷雾</span></td></tr>
     <tr><td class="ch">第2章 S 具体化</td><td class="what">把「我要变好」换成「今天下午三点做什么」。</td><td class="gain">目标写得看得见摸得着</td><td class="tags"><span class="tag">具体化</span></td></tr>
@@ -479,9 +518,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="行动">
-  <div class="bh"><span class="idx">20</span><div class="tt"><h3>《如何做成一件事》</h3><p class="pos">从「开始前就放弃」到完整闭环的七步</p></div><div class="meta"><span class="cnt">7 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>事情总卡在开头或半途时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">20</span><div class="tt"><h3>《如何做成一件事》</h3><p class="pos">从「开始前就放弃」到完整闭环的七步</p></div><div class="meta"><span class="cnt">8 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>事情总卡在开头或半途时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 为什么总在开始前就放弃</td><td class="what">行动瘫痪多半是任务太大、标准太高。</td><td class="gain">识别瘫痪原因</td><td class="tags"><span class="tag">行动瘫痪</span></td></tr>
     <tr><td class="ch">第2章 拆目标</td><td class="what">把「我要成功」拆成今天下午能做的一步。</td><td class="gain">拆到可立即执行</td><td class="tags"><span class="tag">拆解</span></td></tr>
     <tr><td class="ch">第3章 排顺序</td><td class="what">先做 A 否则全盘卡住的那件事，排第一。</td><td class="gain">找出关键前置</td><td class="tags"><span class="tag">排序</span></td></tr>
@@ -489,12 +528,13 @@ td.tags{width:16%}
     <tr><td class="ch">第5章 勤复盘</td><td class="what">不问「我哪里错了」，问「下次怎么做」。</td><td class="gain">复盘导向行动</td><td class="tags"><span class="tag">复盘</span></td></tr>
     <tr><td class="ch">第6章 完整闭环</td><td class="what">从想到成的七步串起来。</td><td class="gain">拥有完整做事流程</td><td class="tags"><span class="tag">闭环</span></td></tr>
     <tr><td class="ch">第7章 28天特训营</td><td class="what">28 天跑一遍完整闭环。</td><td class="gain">把流程练成习惯</td><td class="tags"><span class="tag">训练</span></td></tr>
+    <tr><td class="ch">结语 从知道到做到，你只需要一个开始</td><td class="what">七章要点收成一张清单，剩下的是今天做第一步。</td><td class="gain">把方法收成可执行清单</td><td class="tags"><span class="tag">结语</span><span class="tag">开始</span></td></tr>
   </tbody></table>
 </section>
 <section class="book" data-cat="行动">
-  <div class="bh"><span class="idx">21</span><div class="tt"><h3>《如何戒掉严重拖延》</h3><p class="pos">拖延不是懒，是大脑在报警</p></div><div class="meta"><span class="cnt">6 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>明知重要却一直拖时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">21</span><div class="tt"><h3>《如何戒掉严重拖延》</h3><p class="pos">拖延不是懒，是大脑在报警</p></div><div class="meta"><span class="cnt">6 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>明知重要却一直拖时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 拖延不是懒，是脑子在报警</td><td class="what">拖延常在保护你：怕做不好、怕被评价。</td><td class="gain">看懂拖延的真实动机</td><td class="tags"><span class="tag">拖延</span><span class="tag">情绪</span></td></tr>
     <tr><td class="ch">第2章 把大麻烦拆成小意思</td><td class="what">任务一小，启动阻力就消失。</td><td class="gain">任务拆解到两分钟</td><td class="tags"><span class="tag">拆解</span></td></tr>
     <tr><td class="ch">第3章 别跟意志力较劲，改造环境</td><td class="what">环境设计比自控可靠十倍。</td><td class="gain">用环境减少摩擦</td><td class="tags"><span class="tag">环境</span></td></tr>
@@ -504,9 +544,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="行动">
-  <div class="bh"><span class="idx">22</span><div class="tt"><h3>《复盘力：顶级高手的复盘思维》</h3><p class="pos">每天三分钟校准，让经验变成资产</p></div><div class="meta"><span class="cnt">9 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>做完事没长进、同样错误反复犯时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">22</span><div class="tt"><h3>《复盘力：顶级高手的复盘思维》</h3><p class="pos">每天三分钟校准，让经验变成资产</p></div><div class="meta"><span class="cnt">9 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>做完事没长进、同样错误反复犯时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 为什么90%的复盘都是伪复盘</td><td class="what">流水账不是复盘，复盘必须有判断和改法。</td><td class="gain">识别伪复盘</td><td class="tags"><span class="tag">复盘</span><span class="tag">伪</span></td></tr>
     <tr><td class="ch">第2章 静心力</td><td class="what">静不下来，是因为没有固定的复盘触发点。</td><td class="gain">建立复盘仪式</td><td class="tags"><span class="tag">静心</span></td></tr>
     <tr><td class="ch">第3章 FDC 三行法</td><td class="what">Fact 事实／Discovery 发现／Change 改法，三行搞定。</td><td class="gain">每天 30 秒复盘</td><td class="tags"><span class="tag">FDC</span></td></tr>
@@ -519,9 +559,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="行动">
-  <div class="bh"><span class="idx">23</span><div class="tt"><h3>《高效能人士七个习惯》落地实操版</h3><p class="pos">七个习惯拆成能今天做的小动作</p></div><div class="meta"><span class="cnt">10 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>想按顺序建立底层习惯时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">23</span><div class="tt"><h3>《高效能人士七个习惯》落地实操版</h3><p class="pos">七个习惯拆成能今天做的小动作</p></div><div class="meta"><span class="cnt">10 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>想按顺序建立底层习惯时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 积极主动</td><td class="what">让身体跑在脑子前，先动再想。</td><td class="gain">减少等待与抱怨</td><td class="tags"><span class="tag">积极</span><span class="tag">主动</span></td></tr>
     <tr><td class="ch">第2章 以终为始</td><td class="what">先想清楚终点，再低头赶路。</td><td class="gain">方向感</td><td class="tags"><span class="tag">以终为始</span></td></tr>
     <tr><td class="ch">第3章 要事第一</td><td class="what">护住时间给大事，别让琐事占满。</td><td class="gain">时间与优先级管理</td><td class="tags"><span class="tag">要事第一</span></td></tr>
@@ -535,9 +575,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="行动">
-  <div class="bh"><span class="idx">24</span><div class="tt"><h3>《精力管理：从疲惫到卓越》</h3><p class="pos">精力是第一性原理，时间管理只是它的小弟</p></div><div class="meta"><span class="cnt">6 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>睡够还是累、下午必崩时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">24</span><div class="tt"><h3>《精力管理：从疲惫到卓越》</h3><p class="pos">精力是第一性原理，时间管理只是它的小弟</p></div><div class="meta"><span class="cnt">6 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>睡够还是累、下午必崩时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 总纲：精力是第一性原理</td><td class="what">没精力时，所有方法都失效。</td><td class="gain">把精力放在管理的第一位</td><td class="tags"><span class="tag">精力</span><span class="tag">总纲</span></td></tr>
     <tr><td class="ch">第2章 体能修复：休息是工作的一部分</td><td class="what">恢复不是偷懒，是产能的一部分。</td><td class="gain">会主动恢复</td><td class="tags"><span class="tag">体能</span><span class="tag">休息</span></td></tr>
     <tr><td class="ch">第3章 燃料革命：血糖决定清晰度</td><td class="what">血糖波动直接决定你下午能不能思考。</td><td class="gain">用饮食稳住状态</td><td class="tags"><span class="tag">血糖</span><span class="tag">饮食</span></td></tr>
@@ -546,11 +586,11 @@ td.tags{width:16%}
     <tr><td class="ch">第6章 意志觉醒：意义是终极永动机</td><td class="what">长期靠意义撑，短期靠技巧撑。</td><td class="gain">找到持续动力</td><td class="tags"><span class="tag">意义</span><span class="tag">意志</span></td></tr>
   </tbody></table>
 </section>
-<div class="cat" data-cat="表达"><span class="num">5</span><h2>表达 · 说得通</h2><span>把话说到人心里，让关系和信任真正建立　·　共 7 本 / 56 章</span></div>
+<div class="cat" data-cat="表达"><span class="num">05</span><h2>表达 · 说得通</h2><span class="desc">把话说到人心里，让关系和信任真正建立</span><span class="rule"></span><span class="desc">7 本 · 91 段</span></div>
 <section class="book" data-cat="表达">
-  <div class="bh"><span class="idx">25</span><div class="tt"><h3>《做一个会聊天的人》</h3><p class="pos">会聊天不是嘴甜，是让对方觉得被听懂</p></div><div class="meta"><span class="cnt">10 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>聊天总冷场、关系总停在浅层时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">25</span><div class="tt"><h3>《做一个会聊天的人》</h3><p class="pos">会聊天不是嘴甜，是让对方觉得被听懂</p></div><div class="meta"><span class="cnt">10 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>聊天总冷场、关系总停在浅层时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 聊天卡壳不是嘴笨</td><td class="what">聊不下去，是没搞懂聊天到底在交换什么。</td><td class="gain">看懂聊天的真实目的</td><td class="tags"><span class="tag">聊天</span><span class="tag">卡壳</span></td></tr>
     <tr><td class="ch">第2章 听话听音</td><td class="what">九成沟通问题出在没听懂就急着回。</td><td class="gain">听懂潜台词</td><td class="tags"><span class="tag">倾听</span><span class="tag">潜台词</span></td></tr>
     <tr><td class="ch">第3章 接话有温度</td><td class="what">先接情绪再接内容，人才觉得舒服。</td><td class="gain">接话不冷场</td><td class="tags"><span class="tag">接话</span><span class="tag">情绪</span></td></tr>
@@ -564,9 +604,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="表达">
-  <div class="bh"><span class="idx">26</span><div class="tt"><h3>《如何培养闲聊和接话的能力》</h3><p class="pos">闲聊的起点不是话术，是好奇心</p></div><div class="meta"><span class="cnt">10 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>电梯里、饭桌上不知道怎么开口时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">26</span><div class="tt"><h3>《如何培养闲聊和接话的能力》</h3><p class="pos">闲聊的起点不是话术，是好奇心</p></div><div class="meta"><span class="cnt">10 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>电梯里、饭桌上不知道怎么开口时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 闲聊的起点是好奇心</td><td class="what">不是找话题，是对人有兴趣。</td><td class="gain">放下表现欲</td><td class="tags"><span class="tag">闲聊</span><span class="tag">好奇</span></td></tr>
     <tr><td class="ch">第2章 别怕冷场、别苛责自己</td><td class="what">冷场三秒不致命，紧张才致命。</td><td class="gain">松弛下来</td><td class="tags"><span class="tag">冷场</span><span class="tag">心态</span></td></tr>
     <tr><td class="ch">第3章 不聊八卦也能聊得舒服</td><td class="what">三个方向打开话题：场景、变化、感受。</td><td class="gain">有话可聊</td><td class="tags"><span class="tag">话题</span></td></tr>
@@ -580,9 +620,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="表达">
-  <div class="bh"><span class="idx">27</span><div class="tt"><h3>《高情商沟通：30天成为让人愿意靠近的人》</h3><p class="pos">情商不是会说话，是先处理情绪再处理事</p></div><div class="meta"><span class="cnt">9 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>容易说错话、被人觉得不好相处时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">27</span><div class="tt"><h3>《高情商沟通：30天成为让人愿意靠近的人》</h3><p class="pos">情商不是会说话，是先处理情绪再处理事</p></div><div class="meta"><span class="cnt">9 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>容易说错话、被人觉得不好相处时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 什么是真正的情商</td><td class="what">情商是管理自己和他人情绪的能力，不是讨好。</td><td class="gain">纠正对情商的误解</td><td class="tags"><span class="tag">情商</span></td></tr>
     <tr><td class="ch">第2章 高情商沟通的四大误区</td><td class="what">讲道理、比惨、急着安慰、替人决定，都是坑。</td><td class="gain">避开四种常见错</td><td class="tags"><span class="tag">误区</span></td></tr>
     <tr><td class="ch">第3章 3秒回应公式</td><td class="what">停三秒再答，让话有分量。</td><td class="gain">掌握回应节奏</td><td class="tags"><span class="tag">3秒</span><span class="tag">回应</span></td></tr>
@@ -595,33 +635,68 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="表达">
-  <div class="bh"><span class="idx">28</span><div class="tt"><h3>《故事力：让你的表达自带吸引力》</h3><p class="pos">会讲故事的人，说的每句话都自带画面</p></div><div class="meta"><span class="cnt">8 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>讲方案、做汇报、谈客户需要打动人时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
-    <tr><td class="ch">1.1–1.4 为什么故事有用＋万能公式</td><td class="what">人记住的是画面不是数据；三分钟能讲完一个完整故事。</td><td class="gain">掌握故事的基本结构</td><td class="tags"><span class="tag">故事</span><span class="tag">公式</span></td></tr>
-    <tr><td class="ch">2.1–2.4 素材库：高光、失败、偷师</td><td class="what">故事不是编的，是从自己经历里挖的。</td><td class="gain">建立自己的故事素材库</td><td class="tags"><span class="tag">素材</span><span class="tag">故事银行</span></td></tr>
-    <tr><td class="ch">3.1–3.4 冲突与两个公式</td><td class="what">没冲突就没有故事；努力人／意外人两种走法。</td><td class="gain">会设计冲突与转折</td><td class="tags"><span class="tag">冲突</span><span class="tag">努力人</span><span class="tag">意外人</span></td></tr>
-    <tr><td class="ch">4.1–4.5 好故事的五个标准</td><td class="what">因果、时序、角色变化、知觉程度、特殊事件。</td><td class="gain">自查故事是否合格</td><td class="tags"><span class="tag">标准</span><span class="tag">因果</span></td></tr>
-    <tr><td class="ch">5.1–5.6 六种场景故事</td><td class="what">我是谁／为何在此／愿景／教诲／价值／我知道你在想什么。</td><td class="gain">按场景选故事类型</td><td class="tags"><span class="tag">场景</span><span class="tag">类型</span></td></tr>
-    <tr><td class="ch">6.1–6.4 四种汇报结构</td><td class="what">标准式、开门见山、突出忧虑、突出信心。</td><td class="gain">汇报时按目的选结构</td><td class="tags"><span class="tag">汇报</span><span class="tag">结构</span></td></tr>
-    <tr><td class="ch">7.1–7.4 讲故事的技法</td><td class="what">转场、现实扭曲力场、细节、情绪共鸣。</td><td class="gain">讲得让人有画面</td><td class="tags"><span class="tag">细节</span><span class="tag">共鸣</span></td></tr>
-    <tr><td class="ch">8.1–8.4 日常训练</td><td class="what">每天记一个故事，为关键场合提前备弹。</td><td class="gain">长期积累故事素材</td><td class="tags"><span class="tag">练习</span></td></tr>
+  <div class="bh"><span class="idx">28</span><div class="tt"><h3>《故事力：让你的表达自带吸引力》</h3><p class="pos">会讲故事的人，说的每句话都自带画面</p></div><div class="meta"><span class="cnt">35 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>讲方案、做汇报、谈客户需要打动人时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+    <tr><td class="ch">1.1 我看不见比我是盲人更让人想掏钱</td><td class="what">具体到「看不见」这个动作，人才有画面，才愿意付钱。</td><td class="gain">把抽象卖点换成具体画面</td><td class="tags"><span class="tag">具体</span><span class="tag">画面</span></td></tr>
+    <tr><td class="ch">1.2 你买的不是橙子，是褚时健的人生故事</td><td class="what">同样的东西，加上来历和坚持，价格就变了。</td><td class="gain">给产品装上故事溢价</td><td class="tags"><span class="tag">溢价</span><span class="tag">故事</span></td></tr>
+    <tr><td class="ch">1.3 不会讲故事，职场情场饭局都吃亏</td><td class="what">别人记不住你的道理，只记得住你的故事。</td><td class="gain">认识故事的实用价值</td><td class="tags"><span class="tag">场景</span><span class="tag">价值</span></td></tr>
+    <tr><td class="ch">1.4 一个万能公式：三分钟讲完整故事</td><td class="what">目标→阻碍→行动→结果，四步套完就是一个故事。</td><td class="gain">三分钟讲完一个完整故事</td><td class="tags"><span class="tag">公式</span><span class="tag">结构</span></td></tr>
+    <tr><td class="ch">2.1 挖掘高光时刻</td><td class="what">找那些「差点就完了」和「没想到成了」的瞬间。</td><td class="gain">从自己经历里挖素材</td><td class="tags"><span class="tag">高光</span><span class="tag">素材</span></td></tr>
+    <tr><td class="ch">2.2 整理失败清单</td><td class="what">暴露脆弱反而能赢得信任，前提是你已经走出来了。</td><td class="gain">把失败变成可信度</td><td class="tags"><span class="tag">失败</span><span class="tag">信任</span></td></tr>
+    <tr><td class="ch">2.3 偷师学艺</td><td class="what">把别人的好故事拆开，换成自己的场景重装一遍。</td><td class="gain">借用结构不抄内容</td><td class="tags"><span class="tag">拆解</span><span class="tag">借鉴</span></td></tr>
+    <tr><td class="ch">2.4 建立故事银行</td><td class="what">灵感不存下来，用的时候一定想不起来。</td><td class="gain">建立可调用的素材库</td><td class="tags"><span class="tag">素材库</span></td></tr>
+    <tr><td class="ch">3.1 别再讲流水账，好故事必须有冲突</td><td class="what">没有阻碍就没有故事，只有日程表。</td><td class="gain">会设计冲突</td><td class="tags"><span class="tag">冲突</span></td></tr>
+    <tr><td class="ch">3.2 努力人公式：目标→阻碍→努力→结果</td><td class="what">适合讲坚持、讲专业积累。</td><td class="gain">讲清「我为什么靠得住」</td><td class="tags"><span class="tag">努力人</span></td></tr>
+    <tr><td class="ch">3.3 意外人公式：目标→意外→转弯→结局</td><td class="what">适合讲转折、讲意外收获。</td><td class="gain">讲清「事情怎么变好的」</td><td class="tags"><span class="tag">意外人</span></td></tr>
+    <tr><td class="ch">3.4 实战演练：把加班经历讲出张力</td><td class="what">同一件事，加上「本来可以不做」就有了选择的分量。</td><td class="gain">把日常讲得有张力</td><td class="tags"><span class="tag">演练</span></td></tr>
+    <tr><td class="ch">4.1 因果关系</td><td class="what">故事里的事必须有因果，不能是随机罗列。</td><td class="gain">自查故事是否成立</td><td class="tags"><span class="tag">因果</span></td></tr>
+    <tr><td class="ch">4.2 时序性</td><td class="what">不一定要从头讲，但要有起承转合的节奏。</td><td class="gain">安排叙事顺序</td><td class="tags"><span class="tag">时序</span></td></tr>
+    <tr><td class="ch">4.3 角色发展</td><td class="what">主角必须发生变化，否则就是流水账。</td><td class="gain">让故事有转变</td><td class="tags"><span class="tag">角色</span><span class="tag">变化</span></td></tr>
+    <tr><td class="ch">4.4 知觉程度</td><td class="what">听众能不能进入主角的内心，是检验标准。</td><td class="gain">写出内心视角</td><td class="tags"><span class="tag">视角</span></td></tr>
+    <tr><td class="ch">4.5 特殊事件</td><td class="what">必须是具体的、非日常的那一个瞬间。</td><td class="gain">找到故事的那个「点」</td><td class="tags"><span class="tag">特殊</span><span class="tag">细节</span></td></tr>
+    <tr><td class="ch">5.1 我是谁的故事</td><td class="what">面试与自我介绍时，用一个转折说明你是谁。</td><td class="gain">自我介绍有记忆点</td><td class="tags"><span class="tag">自我介绍</span></td></tr>
+    <tr><td class="ch">5.2 我为什么在这里的故事</td><td class="what">销售与路演时，坦诚说出动机比包装可信。</td><td class="gain">建立可信动机</td><td class="tags"><span class="tag">动机</span><span class="tag">销售</span></td></tr>
+    <tr><td class="ch">5.3 愿景的故事</td><td class="what">团队动员时，先描绘未来再讲任务。</td><td class="gain">动员与号召</td><td class="tags"><span class="tag">愿景</span></td></tr>
+    <tr><td class="ch">5.4 教诲的故事</td><td class="what">教人做事时讲一个案例，别讲流程。</td><td class="gain">把道理讲进人心里</td><td class="tags"><span class="tag">教诲</span></td></tr>
+    <tr><td class="ch">5.5 现行价值的故事</td><td class="what">以身作则＋给出示例，价值才落地。</td><td class="gain">示范式影响</td><td class="tags"><span class="tag">示范</span></td></tr>
+    <tr><td class="ch">5.6 我知道你在想什么的故事</td><td class="what">先把听众的疑问说出来，他才愿意听下去。</td><td class="gain">提前化解质疑</td><td class="tags"><span class="tag">质疑</span><span class="tag">预判</span></td></tr>
+    <tr><td class="ch">6.1 标准式：背景→冲突→问题→回答</td><td class="what">最稳妥的汇报结构，适合正式场合。</td><td class="gain">汇报有章法</td><td class="tags"><span class="tag">汇报</span><span class="tag">标准式</span></td></tr>
+    <tr><td class="ch">6.2 开门见山式：回答→背景→冲突→问题</td><td class="what">时间紧、老板急时用这个。</td><td class="gain">30 秒讲完重点</td><td class="tags"><span class="tag">开门见山</span></td></tr>
+    <tr><td class="ch">6.3 突出忧虑式：冲突→背景→问题→回答</td><td class="what">需要推动决策、制造紧迫感时用。</td><td class="gain">推动决策</td><td class="tags"><span class="tag">忧虑</span></td></tr>
+    <tr><td class="ch">6.4 突出信心式：问题→背景→冲突→回答</td><td class="what">需要稳住局面、给出确定感时用。</td><td class="gain">传递确定感</td><td class="tags"><span class="tag">信心</span></td></tr>
+    <tr><td class="ch">7.1 相似物转场</td><td class="what">用电影剪辑的思路，让故事之间自然衔接。</td><td class="gain">多故事串讲不突兀</td><td class="tags"><span class="tag">转场</span></td></tr>
+    <tr><td class="ch">7.2 现实扭曲力场</td><td class="what">用语言营造沉浸感，让人暂时忘记怀疑。</td><td class="gain">营造沉浸氛围</td><td class="tags"><span class="tag">沉浸</span></td></tr>
+    <tr><td class="ch">7.3 细节描写</td><td class="what">别讲「他很努力」，讲「他凌晨三点还在改第七版」。</td><td class="gain">用细节替代形容词</td><td class="tags"><span class="tag">细节</span></td></tr>
+    <tr><td class="ch">7.4 情绪共鸣</td><td class="what">让听众在你的故事里看到自己。</td><td class="gain">触发共鸣</td><td class="tags"><span class="tag">共鸣</span></td></tr>
+    <tr><td class="ch">8.1 每天一个故事练习：靶心公式</td><td class="what">每天挑一件小事，按靶心公式记三行。</td><td class="gain">养成素材积累习惯</td><td class="tags"><span class="tag">练习</span><span class="tag">靶心</span></td></tr>
+    <tr><td class="ch">8.2 拆解好故事：做生活的偷师者</td><td class="what">看到好故事就拆一次结构，存进银行。</td><td class="gain">提升拆解眼光</td><td class="tags"><span class="tag">拆解</span></td></tr>
+    <tr><td class="ch">8.3 建立故事锦囊</td><td class="what">为关键场合提前备好三五个故事。</td><td class="gain">关键场合有储备</td><td class="tags"><span class="tag">锦囊</span></td></tr>
+    <tr><td class="ch">8.4 终极心法：活出值得被讲述的人生</td><td class="what">故事的上限，是你真的做过什么。</td><td class="gain">长期积累可讲之事</td><td class="tags"><span class="tag">心法</span></td></tr>
   </tbody></table>
 </section>
 <section class="book" data-cat="表达">
-  <div class="bh"><span class="idx">29</span><div class="tt"><h3>《如何说话滴水不漏》</h3><p class="pos">把话说得没漏洞，是一门可以拆开练的技术</p></div><div class="meta"><span class="cnt">4 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>怕说错话、容易被抓字眼时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
-    <tr><td class="ch">第一部分 认知篇：隐形的坑</td><td class="what">很多词一出口就在毁专业度，比如「随便」「应该是」。</td><td class="gain">识别高风险表达</td><td class="tags"><span class="tag">陷阱</span><span class="tag">用词</span></td></tr>
-    <tr><td class="ch">第二部分 方法篇：漏斗法则</td><td class="what">从宽到窄层层收口，说到最后只剩一个结论。</td><td class="gain">掌握收口式表达</td><td class="tags"><span class="tag">漏斗</span><span class="tag">收口</span></td></tr>
-    <tr><td class="ch">第三部分 实战篇：零风险话术库</td><td class="what">工作、客户、生活三类高频场景的现成说法。</td><td class="gain">拿到可直接用的话术</td><td class="tags"><span class="tag">话术</span><span class="tag">场景</span></td></tr>
-    <tr><td class="ch">第四部分 升华篇：值得信赖</td><td class="what">滴水不漏的终点是被信任，不是不被挑错。</td><td class="gain">从技巧走到可信</td><td class="tags"><span class="tag">信任</span></td></tr>
+  <div class="bh"><span class="idx">29</span><div class="tt"><h3>《如何说话滴水不漏》</h3><p class="pos">把话说得没漏洞，是一门可以拆开练的技术</p></div><div class="meta"><span class="cnt">12 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>怕说错话、容易被抓字眼时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+    <tr><td class="ch">第1章 红灯预警：正在毁掉你专业度的词</td><td class="what">「差不多」「应该是」「我尽量」这类词，一出口就把责任变模糊。</td><td class="gain">识别高风险用词</td><td class="tags"><span class="tag">用词</span><span class="tag">风险</span></td></tr>
+    <tr><td class="ch">第2章 责任线：每句话都有边界</td><td class="what">话说出去就带着责任，先想清楚这句你要不要担。</td><td class="gain">建立说话的责任边界</td><td class="tags"><span class="tag">责任</span><span class="tag">边界</span></td></tr>
+    <tr><td class="ch">第3章 信息缺口：为什么差不多别人听不懂</td><td class="what">你以为交代清了，是因为你省略了自以为对方知道的部分。</td><td class="gain">补上信息缺口</td><td class="tags"><span class="tag">信息</span><span class="tag">缺口</span></td></tr>
+    <tr><td class="ch">第4章 第一步：先停半秒让情绪降温</td><td class="what">回得太快，说的是情绪不是判断。</td><td class="gain">掌握回应前的停顿</td><td class="tags"><span class="tag">停顿</span><span class="tag">情绪</span></td></tr>
+    <tr><td class="ch">第5章 第二步：三层过滤守住责任边界</td><td class="what">事实、判断、承诺分三层说，别混成一句。</td><td class="gain">分层表达</td><td class="tags"><span class="tag">过滤</span><span class="tag">分层</span></td></tr>
+    <tr><td class="ch">第6章 第三步：只说确定的，模糊的留后面</td><td class="what">确定的先说，不确定的标明不确定。</td><td class="gain">减少误判与背锅</td><td class="tags"><span class="tag">确定</span><span class="tag">模糊</span></td></tr>
+    <tr><td class="ch">第7章 第四步：结尾留一个回旋口</td><td class="what">把话说死最危险，留一个可调整的出口。</td><td class="gain">学会留余地</td><td class="tags"><span class="tag">回旋</span><span class="tag">余地</span></td></tr>
+    <tr><td class="ch">第8章 职场场景：开会、汇报、被质疑</td><td class="what">被质疑时先接住问题，再给事实，最后给方案。</td><td class="gain">职场高频场景应对</td><td class="tags"><span class="tag">职场</span><span class="tag">质疑</span></td></tr>
+    <tr><td class="ch">第9章 生活场景：家庭、朋友、人际避坑</td><td class="what">亲近的人更容易被一句话伤到，标准反而要更高。</td><td class="gain">生活场景的分寸</td><td class="tags"><span class="tag">家庭</span><span class="tag">朋友</span></td></tr>
+    <tr><td class="ch">第10章 自我诊断：你是哪种沟通高危人群</td><td class="what">四种类型：太快、太软、太满、太绕。</td><td class="gain">识别自己的说话病</td><td class="tags"><span class="tag">诊断</span><span class="tag">类型</span></td></tr>
+    <tr><td class="ch">第11章 终极目标：建立他人对你的可控感</td><td class="what">滴水不漏的终点是让人放心，不是不被挑错。</td><td class="gain">从技巧走到可信</td><td class="tags"><span class="tag">可信</span><span class="tag">可控</span></td></tr>
+    <tr><td class="ch">第12章 长期练习：让它成为本能</td><td class="what">每周只改一个口头禅，改完再换下一个。</td><td class="gain">把表达练成习惯</td><td class="tags"><span class="tag">练习</span><span class="tag">习惯</span></td></tr>
   </tbody></table>
 </section>
 <section class="book" data-cat="表达">
-  <div class="bh"><span class="idx">30</span><div class="tt"><h3>《如何锻炼强大气场》</h3><p class="pos">气场不是演出来的，是赢出来的</p></div><div class="meta"><span class="cnt">7 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>一说话就被打断、压不住场时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">30</span><div class="tt"><h3>《如何锻炼强大气场》</h3><p class="pos">气场不是演出来的，是赢出来的</p></div><div class="meta"><span class="cnt">7 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>一说话就被打断、压不住场时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 气场不是演出来的</td><td class="what">气场来自「我知道自己在哪」，不是装凶。</td><td class="gain">纠正对气场的误解</td><td class="tags"><span class="tag">气场</span></td></tr>
     <tr><td class="ch">第2章 底气：手里有牌脸上才不慌</td><td class="what">底气来自准备和筹码，不来自性格。</td><td class="gain">建立真实底气</td><td class="tags"><span class="tag">底气</span></td></tr>
     <tr><td class="ch">第3章 胆量：怕了还敢上</td><td class="what">胆量不是不怕，是带着怕也做。</td><td class="gain">在恐惧中行动</td><td class="tags"><span class="tag">胆量</span></td></tr>
@@ -632,9 +707,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="表达">
-  <div class="bh"><span class="idx">31</span><div class="tt"><h3>《如何培养顿感力和屏蔽力》</h3><p class="pos">不玻璃心、不被裹挟，才有力气做自己的事</p></div><div class="meta"><span class="cnt">8 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>太在意别人评价、注意力总被抢走时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">31</span><div class="tt"><h3>《如何培养顿感力和屏蔽力》</h3><p class="pos">不玻璃心、不被裹挟，才有力气做自己的事</p></div><div class="meta"><span class="cnt">8 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>太在意别人评价、注意力总被抢走时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 你不是太敏感，是缺两样装备</td><td class="what">敏感本身不是错，缺的是延迟和过滤。</td><td class="gain">重新理解敏感</td><td class="tags"><span class="tag">敏感</span></td></tr>
     <tr><td class="ch">第2章 顿感力训练：延迟响应开关</td><td class="what">给情绪装一个缓冲，不当场反应。</td><td class="gain">不被一句话带走</td><td class="tags"><span class="tag">顿感</span><span class="tag">延迟</span></td></tr>
     <tr><td class="ch">第3章 屏蔽力训练：注意力即资产</td><td class="what">注意力是你唯一真正拥有的资产。</td><td class="gain">主动过滤信息</td><td class="tags"><span class="tag">屏蔽</span><span class="tag">注意力</span></td></tr>
@@ -645,11 +720,11 @@ td.tags{width:16%}
     <tr><td class="ch">第8章 系统固化</td><td class="what">让顿感和屏蔽成为本能。</td><td class="gain">长期固化</td><td class="tags"><span class="tag">固化</span></td></tr>
   </tbody></table>
 </section>
-<div class="cat" data-cat="商业"><span class="num">6</span><h2>商业 · 换得到</h2><span>把能力变成价值，把价值变成成交　·　共 3 本 / 33 章</span></div>
+<div class="cat" data-cat="商业"><span class="num">06</span><h2>商业 · 换得到</h2><span class="desc">把能力变成价值，把价值变成成交</span><span class="rule"></span><span class="desc">3 本 · 34 段</span></div>
 <section class="book" data-cat="商业">
-  <div class="bh"><span class="idx">32</span><div class="tt"><h3>《商业世界的运行规律》</h3><p class="pos">赚钱的第一性原理：创造价值，不是卖东西</p></div><div class="meta"><span class="cnt">12 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>想搞清商业底层逻辑、做个人变现时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">32</span><div class="tt"><h3>《商业世界的运行规律》</h3><p class="pos">赚钱的第一性原理：创造价值，不是卖东西</p></div><div class="meta"><span class="cnt">12 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>想搞清商业底层逻辑、做个人变现时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 赚钱的第一性原理</td><td class="what">钱是创造价值的副产品，不是直接追来的。</td><td class="gain">建立商业基本盘</td><td class="tags"><span class="tag">赚钱</span><span class="tag">价值</span></td></tr>
     <tr><td class="ch">第2章 价值创造的引擎</td><td class="what">解决问题，而不是提供劳动。</td><td class="gain">从卖时间转向解决问题</td><td class="tags"><span class="tag">价值</span><span class="tag">问题</span></td></tr>
     <tr><td class="ch">第3章 解决问题的第一性原理</td><td class="what">识别真需求→快速实现→验证。</td><td class="gain">找准真需求</td><td class="tags"><span class="tag">需求</span><span class="tag">验证</span></td></tr>
@@ -665,9 +740,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="商业">
-  <div class="bh"><span class="idx">33</span><div class="tt"><h3>《如何成为销售高手》</h3><p class="pos">从破冰到复购的十三个阶段，每段都有动作</p></div><div class="meta"><span class="cnt">13 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>做咨询、谈客户、需要成交流程时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">33</span><div class="tt"><h3>《如何成为销售高手》</h3><p class="pos">从破冰到复购的十三个阶段，每段都有动作</p></div><div class="meta"><span class="cnt">13 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>做咨询、谈客户、需要成交流程时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 销售的本质</td><td class="what">销售是价值创造，不是把东西推出去。</td><td class="gain">建立正确的销售观</td><td class="tags"><span class="tag">销售</span><span class="tag">本质</span></td></tr>
     <tr><td class="ch">第2章 客户洞察</td><td class="what">读懂人心的底层逻辑：他要解决什么、怕什么。</td><td class="gain">判断客户真实诉求</td><td class="tags"><span class="tag">洞察</span></td></tr>
     <tr><td class="ch">第3章 开场破冰</td><td class="what">第一印象决定后面要不要听你说。</td><td class="gain">开场 30 秒设计</td><td class="tags"><span class="tag">破冰</span></td></tr>
@@ -684,9 +759,9 @@ td.tags{width:16%}
   </tbody></table>
 </section>
 <section class="book" data-cat="商业">
-  <div class="bh"><span class="idx">34</span><div class="tt"><h3>《如何像医生一样洞察用户真实需求》</h3><p class="pos">主诉、分诊、诊断、处方——把销售做成看诊</p></div><div class="meta"><span class="cnt">8 章</span><span class="arw">▼</span></div></div>
-  <div class="use"><b>什么时候翻它：</b>客户说不清需求、你总猜错时</div>
-  <table><thead><tr><th>章节</th><th>这章讲什么（大白话）</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
+  <div class="bh"><span class="idx">34</span><div class="tt"><h3>《如何像医生一样洞察用户真实需求》</h3><p class="pos">主诉、分诊、诊断、处方——把销售做成看诊</p></div><div class="meta"><span class="cnt">9 段</span><span class="arw">▼</span></div></div>
+  <div class="use"><b>何时查：</b>客户说不清需求、你总猜错时</div>
+  <table><thead><tr><th>章节</th><th>这章讲什么</th><th>能提升什么</th><th>关键词</th></tr></thead><tbody>
     <tr><td class="ch">第1章 认知重塑：不做听诊器要做医生</td><td class="what">只听不说只能记录症状，判断才产生价值。</td><td class="gain">从记录者转为诊断者</td><td class="tags"><span class="tag">医生</span><span class="tag">诊断</span></td></tr>
     <tr><td class="ch">第2章 提问的艺术：不引发防御地采集主诉</td><td class="what">问事件不问评价，人才不会设防。</td><td class="gain">采集真实信息</td><td class="tags"><span class="tag">提问</span><span class="tag">主诉</span></td></tr>
     <tr><td class="ch">第3章 瞬间洞察：3分钟穿透表象</td><td class="what">从一句话里听出真病因。</td><td class="gain">快速定位问题</td><td class="tags"><span class="tag">洞察</span></td></tr>
@@ -695,33 +770,46 @@ td.tags{width:16%}
     <tr><td class="ch">第6章 开具处方与疗效追踪</td><td class="what">从方案交付到价值验证。</td><td class="gain">方案设计与回访</td><td class="tags"><span class="tag">处方</span><span class="tag">追踪</span></td></tr>
     <tr><td class="ch">第7章 会诊制度</td><td class="what">组织级防误诊：找人一起看。</td><td class="gain">借助他人判断</td><td class="tags"><span class="tag">会诊</span></td></tr>
     <tr><td class="ch">第8章 经典病例解析</td><td class="what">多场景标杆，看框架怎么迁移。</td><td class="gain">迁移到自己的场景</td><td class="tags"><span class="tag">案例</span></td></tr>
+    <tr><td class="ch">附录 需求医师执业资格自检</td><td class="what">L1 到 L5 五级成熟度，每一级都有行为指标。</td><td class="gain">给自己的诊断能力定级</td><td class="tags"><span class="tag">自检</span><span class="tag">分级</span></td></tr>
   </tbody></table>
 </section>
 <div class="empty" id="empty">没有匹配的条目，换个关键词试试。</div>
 
 <div class="foot">
-  <b>索引边界：</b>本索引是检索工具，不替代原文。每条「讲什么」都是我读完全书后压成的一句话，
-  只能帮你判断「要不要读这一章」，真正的细节仍在原文里。<br>
-  <b>命名说明：</b>章节名直接取自各书一级目录，保留原书的措辞与编号习惯，未做统一改写，便于你回原文定位。<br>
-  编制于 2026-12-07 02:20 · 语料：桌面「个人提升」文件夹 34 份 PDF · 收录 316 条章节提要
+  <b>索引边界：</b>本索引是检索工具，不替代原文。每条「讲什么」是读完全书后压成的一句话，只用于判断「要不要读这一段」。<br>
+  <b>编制口径：</b>章节名保留原书措辞与编号（含「第1章」「1.1」等原始标号）；层级按各书自身目录展开——《故事力》细到 8 章 35 节，《如何说话滴水不漏》细到 12 章；序言、附录、结语凡有实质内容者一并收录。<br>
+  编制于 2026-12-07 02:29 · 语料：桌面「个人提升」文件夹 34 份 PDF · 收录 355 段
 </div>
 </div>
 <script>
 (function(){
-  var KEY="kf-theme", root=document.documentElement, btn=document.getElementById("tt");
+  var KEY="ki-theme", root=document.documentElement, btn=document.getElementById("tt");
   function saved(){try{return localStorage.getItem(KEY)}catch(e){return null}}
-  function isDark(){return root.getAttribute("data-theme")==="dark"}
-  function sync(){ if(btn) btn.textContent = isDark()?"☀️":"🌙"; }
-  root.setAttribute("data-theme", saved() || (window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+  function isDark(){return root.getAttribute("data-theme")!=="light"}
+  function sync(){ if(btn) btn.textContent = isDark()?"☀":"☾"; }
+  root.setAttribute("data-theme", saved() || "dark");
   sync();
   btn && btn.addEventListener("click",function(){
     var n = isDark()?"light":"dark"; root.setAttribute("data-theme",n);
     try{localStorage.setItem(KEY,n)}catch(e){} sync();
   });
 
-  var q=document.getElementById("q"), chips=[].slice.call(document.querySelectorAll(".chip"));
-  var books=[].slice.call(document.querySelectorAll(".book"));
-  var cnt=document.getElementById("cnt"), cat="all", EMPTY=document.getElementById("empty");
+  var q=document.getElementById("q"), books=[].slice.call(document.querySelectorAll(".book"));
+  var chips=[].slice.call(document.querySelectorAll(".chip"));
+  var cnt=document.getElementById("cnt"), EMPTY=document.getElementById("empty"), cat="all";
+
+  function orig(el){ return el.dataset.t || (el.dataset.t = el.textContent); }
+  function paint(el, kw){
+    var t = orig(el);
+    if(!kw){ el.textContent = t; return; }
+    var low = t.toLowerCase(), out = "", i = 0, p;
+    while((p = low.indexOf(kw, i)) > -1){
+      out += t.slice(i,p) + "<mark>" + t.slice(p,p+kw.length) + "</mark>";
+      i = p + kw.length;
+    }
+    if(i === 0){ el.textContent = t; return; }
+    el.innerHTML = out + t.slice(i);
+  }
 
   function apply(){
     var kw=(q.value||"").trim().toLowerCase(), shown=0, bshown=0;
@@ -729,24 +817,26 @@ td.tags{width:16%}
       var rows=[].slice.call(b.querySelectorAll("tbody tr")), hit=0;
       var inCat = (cat==="all" || b.dataset.cat===cat);
       rows.forEach(function(r){
-        var ok = inCat && (!kw || r.textContent.toLowerCase().indexOf(kw)>-1);
+        var cells=[].slice.call(r.querySelectorAll("td.ch,td.what,td.gain"));
+        var text=cells.map(function(c){return orig(c)}).join(" ").toLowerCase();
+        var ok = inCat && (!kw || text.indexOf(kw)>-1);
         r.style.display = ok?"":"none";
-        if(ok) hit++;
+        if(ok){ hit++; cells.forEach(function(c){ paint(c, kw); }); }
       });
-      var show = hit>0 && inCat;
+      var show = inCat && hit>0;
       b.style.display = show?"":"none";
       if(show){
         bshown++; shown+=hit;
-        b.querySelector(".cnt").textContent=hit+" 章";
-        if(kw || cat!=="all") b.classList.remove("fold");   // 筛选时自动展开，否则命中内容看不见
+        b.querySelector(".cnt").textContent = hit+" 段";
+        if(kw || cat!=="all") b.classList.remove("fold");
       }
     });
-    // 分类标题：其下无可见书则隐藏
     [].slice.call(document.querySelectorAll(".cat")).forEach(function(h){
-      var id=h.dataset.cat, any=books.some(function(b){return b.dataset.cat===id && b.style.display!=="none"});
+      var id=h.dataset.cat;
+      var any=books.some(function(b){return b.dataset.cat===id && b.style.display!=="none"});
       h.style.display = any?"":"none";
     });
-    cnt.textContent = kw||cat!=="all" ? ("筛出 "+shown+" 章 / "+bshown+" 本") : ("共 "+shown+" 章 · "+bshown+" 本");
+    cnt.textContent = (kw||cat!=="all") ? shown+" / "+bshown+" 本" : (books.length+" 本 · "+shown+" 段");
     EMPTY.style.display = shown? "none":"block";
   }
 
@@ -761,11 +851,8 @@ td.tags{width:16%}
     if(e.key==="/" && document.activeElement!==q){ e.preventDefault(); q&&q.focus(); }
     if(e.key==="Escape" && document.activeElement===q){ q.value=""; apply(); q.blur(); }
   });
-
   [].slice.call(document.querySelectorAll(".qk")).forEach(function(b){
-    b.addEventListener("click", function(){
-      q.value = b.dataset.k; apply(); window.scrollTo({top:0, behavior:"smooth"});
-    });
+    b.addEventListener("click", function(){ q.value=b.dataset.k; apply(); window.scrollTo({top:0,behavior:"smooth"}); });
   });
 
   document.getElementById("expandAll").addEventListener("click",function(){
@@ -778,11 +865,14 @@ td.tags{width:16%}
     b.querySelector(".bh").addEventListener("click",function(){ b.classList.toggle("fold"); });
   });
 
-  var t=[].slice.call(document.querySelectorAll(".book"));
-  t.forEach(function(b,i){
-    if(i>2) b.classList.add("fold");
-  });
+  books.forEach(function(b,i){ if(i>2) b.classList.add("fold"); });
   apply();
+
+  var top=document.getElementById("top");
+  window.addEventListener("scroll",function(){
+    top.classList.toggle("show", window.scrollY>700);
+  },{passive:true});
+  top.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
   window.addEventListener("beforeprint",function(){ books.forEach(function(b){b.classList.remove("fold")}); });
 })();
 </script>
